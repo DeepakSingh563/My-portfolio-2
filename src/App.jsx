@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import AmbientBackground from './components/AmbientBackground'
 import Hero from './sections/Hero'
+import Hero1 from './sections/Hero1'
 import About from './sections/About'
 import Skills from './sections/Skills'
 import Projects from './sections/Projects'
@@ -26,7 +27,7 @@ export default function App() {
           <AmbientBackground />
           <Navbar />
           <main>
-            <Hero />
+            <Hero  />
             <About />
             <Skills />
             <Projects />
