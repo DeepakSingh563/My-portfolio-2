@@ -20,7 +20,7 @@ import {
 import { VscVscode } from "react-icons/vsc";
 import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { PROFILE } from "../constants";
-import profileImage from "../assets/images/myprofphoto.jpeg";
+import profileImage from "../assets/images/myimg.png";
 
 /* ------------------------------------------------------------------ */
 /*  Static config — kept outside the component so it's never re-built  */
