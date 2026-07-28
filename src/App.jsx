@@ -11,6 +11,7 @@ import Projects from './sections/Projects'
 import ContentCreator from './sections/ContentCreator'
 import LearningJourney from './sections/LearningJourney'
 import Contact from './sections/Contact'
+import About1 from './sections/About1'
 
 export default function App() {
   const [loading, setLoading] = useState(true)
@@ -28,7 +29,9 @@ export default function App() {
           <Navbar />
           <main>
             <Hero  />
-            <About />
+
+            {/* <About /> */}
+            <About1 />
             <Skills />
             <Projects />
             <ContentCreator />
