@@ -7,6 +7,7 @@ import Hero from './sections/Hero'
 import Hero1 from './sections/Hero1'
 import About from './sections/About'
 import Skills from './sections/Skills'
+import Skills1 from './sections/Skills1'
 import Projects from './sections/Projects'
 import ContentCreator from './sections/ContentCreator'
 import LearningJourney from './sections/LearningJourney'
@@ -30,9 +31,10 @@ export default function App() {
           <main>
             <Hero  />
 
-            {/* <About /> */}
+           
             <About1 />
-            <Skills />
+            
+            <Skills1 />
             <Projects />
             <ContentCreator />
             <LearningJourney />
