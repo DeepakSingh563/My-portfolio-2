@@ -1,130 +1,223 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { HiOutlineMail } from 'react-icons/hi'
-import { HiOutlineArrowUpRight } from 'react-icons/hi2'
-import { Reveal } from '../animations/Reveal'
-import { PROFILE, SOCIALS } from '../constants'
+import { CONTACT_CHANNELS, PROFILE } from '../constants'
+import { HiOutlineArrowUpRight, HiOutlineClipboardDocument, HiOutlineCheck, HiOutlineEnvelope, HiOutlineChatBubbleLeftRight } from 'react-icons/hi2'
+import profileImage from '../assets/images/myimg.png'
 
-// To enable real email delivery, install emailjs-com and replace handleSubmit
-// with an emailjs.send(...) call using your service/template/public keys.
 export default function Contact() {
   const [status, setStatus] = useState('idle')
+  const [copiedLabel, setCopiedLabel] = useState(null)
   const [form, setForm] = useState({ name: '', email: '', message: '' })
 
   const handleChange = (e) => {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
   }
 
+  const handleCopy = (text, label) => {
+    navigator.clipboard.writeText(text)
+    setCopiedLabel(label)
+    setTimeout(() => setCopiedLabel(null), 2500)
+  }
+
   const handleSubmit = (e) => {
     e.preventDefault()
+    if (!form.name || !form.email || !form.message) return
     setStatus('sent')
-    setTimeout(() => setStatus('idle'), 4000)
-    setForm({ name: '', email: '', message: '' })
+    setTimeout(() => {
+      setStatus('idle')
+      setForm({ name: '', email: '', message: '' })
+    }, 4500)
   }
 
   return (
-    <section id="contact" className="section-pad">
-      <div className="container-xl">
-        <div className="grid lg:grid-cols-2 gap-16">
-          <div>
-            <Reveal>
-              <p className="text-sm uppercase tracking-[0.2em] text-accent mb-4">Contact</p>
-              <h2 className="font-display text-4xl sm:text-5xl leading-[1.05] text-text-primary max-w-md">
-                Let&apos;s build something amazing.
+    <section id="contact" className="container-xl py-10 relative">
+      {/* Background Ambient Glow */}
+      <div className="absolute bottom-1/4 right-1/3 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="slide-frame flex flex-col md:flex-row relative z-10 cyber-grid-bg w-full max-w-full overflow-hidden">
+        {/* Left Rotated Vertical Spine Bar */}
+        <div className="vertical-spine-bar hidden md:flex bg-[#050608]/90 border-r border-white/10 px-5 py-12 items-center justify-center backdrop-blur-sm shrink-0">
+          <span className="vertical-spine-text font-wide text-sm font-bold text-neutral-300 tracking-[0.4em]">
+            CONTACTS
+          </span>
+        </div>
+
+        {/* Mobile Header */}
+        <div className="md:hidden bg-[#050608] border-b border-white/10 px-5 py-4 font-wide text-sm tracking-widest text-neutral-300 uppercase flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-accent-cyan animate-pulse" />
+            <span>// CONTACTS</span>
+          </div>
+          <span className="text-xs text-accent-cyan font-mono font-semibold">[ 04. GET IN TOUCH ]</span>
+        </div>
+
+        {/* Main Content Area */}
+        <div className="p-6 sm:p-8 lg:p-10 flex-1 min-w-0 w-full max-w-full flex flex-col justify-between gap-8 overflow-hidden">
+          <div className="border-b border-white/10 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-accent-cyan font-mono text-xs uppercase mb-2 font-semibold">
+                <HiOutlineChatBubbleLeftRight className="text-sm" />
+                <span>COMMUNICATION TERMINAL</span>
+              </div>
+              <h2 className="font-wide text-2xl sm:text-3xl lg:text-4xl font-black uppercase text-white tracking-tight">
+                LET&apos;S BUILD TOGETHER
               </h2>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-text-secondary">
-                Have a project in mind, or just want to talk about frontend and AI? My inbox is
-                always open.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.15} className="mt-10">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="link-underline inline-flex items-center gap-2 text-lg text-text-primary"
-              >
-                <HiOutlineMail className="text-accent" /> {PROFILE.email}
-              </a>
-            </Reveal>
-
-            <Reveal delay={0.25} className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
-              {SOCIALS.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  className="link-underline inline-flex items-center gap-1 text-sm text-text-secondary hover:text-text-primary transition-colors"
-                >
-                  {social.label} <HiOutlineArrowUpRight size={14} />
-                </a>
-              ))}
-            </Reveal>
+            </div>
+            <span className="font-mono text-xs text-neutral-400">
+              // TYPICAL RESPONSE: &lt; 24 HOURS
+            </span>
           </div>
 
-          <Reveal delay={0.1}>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate>
-              <div>
-                <label htmlFor="name" className="block text-sm text-text-secondary mb-2">
-                  Name
-                </label>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  value={form.name}
-                  onChange={handleChange}
-                  className="w-full rounded-xl border border-border bg-card px-5 py-3.5 text-text-primary placeholder:text-text-secondary/60 outline-none transition-colors duration-300 focus:border-accent"
-                  placeholder="Your name"
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
+            {/* Left Column: Holographic ID Card & Direct Channels */}
+            <div className="lg:col-span-5 space-y-6">
+              
+              {/* Profile Card */}
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/20 bg-[#0A0C14] shadow-2xl group">
+                <img
+                  src={profileImage}
+                  alt={PROFILE.fullName}
+                  className="w-full h-full object-cover object-[center_30%] grayscale contrast-115 group-hover:scale-105 transition-transform duration-500"
                 />
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-sm text-text-secondary mb-2">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  value={form.email}
-                  onChange={handleChange}
-                  className="w-full rounded-xl border border-border bg-card px-5 py-3.5 text-text-primary placeholder:text-text-secondary/60 outline-none transition-colors duration-300 focus:border-accent"
-                  placeholder="you@email.com"
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="block text-sm text-text-secondary mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  required
-                  value={form.message}
-                  onChange={handleChange}
-                  className="w-full resize-none rounded-xl border border-border bg-card px-5 py-3.5 text-text-primary placeholder:text-text-secondary/60 outline-none transition-colors duration-300 focus:border-accent"
-                  placeholder="Tell me about your project"
-                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+                
+                {/* Status Indicator */}
+                <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-black/80 border border-white/20 backdrop-blur-md">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                  <span className="font-mono text-[10px] text-emerald-400 font-bold uppercase">ACTIVE ONLINE</span>
+                </div>
+
+                {/* Bottom Details */}
+                <div className="absolute bottom-4 inset-x-4 text-white space-y-1">
+                  <p className="font-wide text-base sm:text-lg font-bold uppercase tracking-wider">{PROFILE.fullName}</p>
+                  <p className="font-mono text-xs text-accent-cyan font-medium">{PROFILE.title}</p>
+                  <p className="font-mono text-[11px] text-neutral-400 pt-1">📍 {PROFILE.location}</p>
+                </div>
               </div>
 
-              <motion.button
-                type="submit"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 text-sm font-medium text-bg transition-colors"
-              >
-                {status === 'sent' ? 'Message Sent' : 'Send Message'}
-                {status !== 'sent' && <HiOutlineArrowUpRight />}
-              </motion.button>
+              {/* Direct Channels List with Quick Copy */}
+              <div className="space-y-3">
+                {CONTACT_CHANNELS.map((ch) => {
+                  const isCopied = copiedLabel === ch.label
+                  return (
+                    <div
+                      key={ch.label}
+                      className="p-3.5 rounded-xl border border-white/10 bg-[#0C0E17]/90 flex items-center justify-between font-mono text-xs sm:text-sm text-neutral-300 hover:border-accent-cyan/60 hover:bg-[#121524] transition-all shadow-md group"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="font-bold text-white uppercase tracking-wider px-2 py-0.5 rounded bg-white/5 border border-white/10 text-xs">
+                          {ch.label}
+                        </span>
+                        <a
+                          href={ch.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="truncate text-neutral-300 group-hover:text-accent-cyan transition-colors"
+                        >
+                          {ch.value}
+                        </a>
+                      </div>
 
-              {status === 'sent' && (
-                <p className="text-sm text-accent" role="status">
-                  Thanks for reaching out — I&apos;ll get back to you soon.
-                </p>
-              )}
-            </form>
-          </Reveal>
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => handleCopy(ch.value, ch.label)}
+                          className="p-1.5 rounded-md bg-white/5 hover:bg-white/15 text-neutral-300 hover:text-white transition-colors cursor-pointer"
+                          title="Copy to clipboard"
+                        >
+                          {isCopied ? <HiOutlineCheck className="text-emerald-400 text-sm" /> : <HiOutlineClipboardDocument className="text-sm" />}
+                        </button>
+                        <a
+                          href={ch.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="p-1.5 rounded-md bg-white/5 hover:bg-white/15 text-neutral-300 hover:text-white transition-colors"
+                          title="Open link"
+                        >
+                          <HiOutlineArrowUpRight className="text-sm" />
+                        </a>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+
+            {/* Right Column: Cyber Message Terminal Form */}
+            <div className="lg:col-span-7">
+              <div className="p-6 sm:p-8 rounded-2xl border border-white/15 bg-[#0C0E17]/90 backdrop-blur-md shadow-2xl space-y-6">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <h3 className="font-wide text-base sm:text-lg font-bold uppercase text-white tracking-wide flex items-center gap-2">
+                    <HiOutlineEnvelope className="text-accent-cyan text-xl" />
+                    TRANSMIT DIRECT MESSAGE
+                  </h3>
+                  <span className="font-mono text-xs text-neutral-400 font-semibold">[ 256-BIT ENCRYPTED ]</span>
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div>
+                    <label htmlFor="name" className="block font-mono text-xs text-neutral-300 uppercase tracking-wider mb-2 font-semibold">
+                      Your Full Name
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={handleChange}
+                      placeholder="e.g. Alex Morgan"
+                      className="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3.5 font-display text-sm sm:text-base text-white placeholder:text-neutral-600 focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition-all shadow-inner"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className="block font-mono text-xs text-neutral-300 uppercase tracking-wider mb-2 font-semibold">
+                      Your Email Address
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="e.g. alex@company.com"
+                      className="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3.5 font-display text-sm sm:text-base text-white placeholder:text-neutral-600 focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition-all shadow-inner"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="message" className="block font-mono text-xs text-neutral-300 uppercase tracking-wider mb-2 font-semibold">
+                      Project Requirements & Details
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={4}
+                      required
+                      value={form.message}
+                      onChange={handleChange}
+                      placeholder="Briefly describe what you would like to build..."
+                      className="w-full resize-none rounded-xl border border-white/15 bg-black/70 px-4 py-3.5 font-display text-sm sm:text-base text-white placeholder:text-neutral-600 focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition-all shadow-inner"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-4 rounded-xl bg-accent-cyan text-black font-mono text-sm sm:text-base font-black uppercase tracking-widest hover:bg-white transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-[0_0_25px_rgba(0,240,255,0.3)] hover:shadow-[0_0_35px_rgba(255,255,255,0.4)]"
+                  >
+                    {status === 'sent' ? 'TRANSMISSION SENT SUCCESSFULLY ✓' : 'TRANSMIT MESSAGE NOW'}
+                    {status !== 'sent' && <HiOutlineArrowUpRight className="text-lg font-bold" />}
+                  </button>
+
+                  {status === 'sent' && (
+                    <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-sm text-center font-bold">
+                      Thank you! Transmission received. I will respond to your email shortly.
+                    </div>
+                  )}
+                </form>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

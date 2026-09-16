@@ -1,30 +1,31 @@
-import { PROFILE, NAV_LINKS } from '../constants'
+import { PROFILE } from '../constants'
 
 export default function Footer() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
-    <footer className="border-t border-border">
-      <div className="container-xl py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <a href="#home" className="font-display text-base text-text-primary">
-          {PROFILE.name}
-          <span className="text-accent">.</span>
-        </a>
+    <footer className="bg-bg border-t border-border py-10 px-6 sm:px-12 text-text-secondary font-mono text-sm">
+      <div className="container-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+          <span className="text-white font-bold tracking-wide">{PROFILE.fullName}</span> // <span className="text-neutral-400">{PROFILE.title}</span>
+        </div>
 
-        <ul className="flex flex-wrap items-center gap-x-8 gap-y-2">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="link-underline text-xs uppercase tracking-[0.15em] text-text-secondary hover:text-text-primary transition-colors"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <p className="text-xs text-text-secondary">
-          © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
-        </p>
+        <div className="flex items-center gap-8 font-semibold">
+          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+            GITHUB
+          </a>
+          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+            LINKEDIN
+          </a>
+          <button
+            onClick={scrollToTop}
+            className="text-white hover:text-accent-cyan uppercase cursor-pointer transition-colors"
+          >
+            [ BACK TO TOP ↑ ]
+          </button>
+        </div>
       </div>
     </footer>
   )

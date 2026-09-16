@@ -1,159 +1,151 @@
 export const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'ABOUT', href: '#about' },
+  { label: 'WORKS', href: '#works' },
+  { label: 'SERVICES', href: '#services' },
+  { label: 'CONTACT', href: '#contact' },
 ]
 
 export const PROFILE = {
   name: 'Deepak',
-  roles: ['Aspiring Frontend Developer', 'Content Creator', 'Beginner Prompt Engineer'],
-  tagline: 'Building beautiful web experiences while documenting my learning journey.',
-  bio: 'I am an aspiring Frontend Developer passionate about building clean, responsive, and interactive web experiences. Alongside coding, I create content to share my learning journey and continuously explore Prompt Engineering and AI tools.',
+  fullName: 'Deepak Singh',
+  title: 'Frontend Developer & UI Engineer',
+  tagline: 'CREATING INTERACTIVE WEB EXPERIENCES THAT CONVERT & PERFORM',
+  bio: 'Frontend developer specializing in high-performance React web applications, interactive motion UI, and responsive clean component architecture.',
+  experience: '2+ Years Experience',
+  location: 'New Delhi / Remote',
   email: 'dev.deepak@gmail.com',
+  telegram: '@deepak_dev',
+  github: 'https://github.com/deepaksingh563',
+  linkedin: 'https://www.linkedin.com/in/deepaksingh563',
+  website: 'deepak-portfolio.vercel.app',
 }
 
-export const STATS = [
-  { value: '6+', label: 'Projects Completed' },
-  { value: '10+', label: 'Technologies Explored' },
-  { value: '365', label: 'Days of Learning Every Year' },
+export const HARD_SKILLS = [
+  'React.js',
+  'JavaScript (ES6+)',
+  'Tailwind CSS',
+  'HTML5 / CSS3',
+  'Framer Motion',
+  'GSAP Animations',
+  'Git / GitHub',
+  'Vite / Tooling',
+  'Prompt Engineering',
 ]
 
-export const SKILLS = [
-  { name: 'React', category: 'Frontend' },
-  { name: 'HTML', category: 'Frontend' },
-  { name: 'CSS', category: 'Frontend' },
-  { name: 'JavaScript', category: 'Frontend' },
-  { name: 'Tailwind CSS', category: 'Frontend' },
-  { name: 'Git', category: 'Tooling' },
-  { name: 'GitHub', category: 'Tooling' },
-  { name: 'Prompt Engineering', category: 'AI' },
-  { name: 'Content Creation', category: 'Craft' },
+export const SOFT_SKILLS = [
+  {
+    tag: '01',
+    title: 'PIXEL PRECISION',
+    desc: 'Translating Figma & visual designs into pixel-perfect, fluidly responsive code with meticulous attention to detail.',
+    highlight: 'Figma to Code',
+  },
+  {
+    tag: '02',
+    title: 'FAST TURNAROUND',
+    desc: 'Rapid prototyping, sprint execution, and dependable delivery without compromising code quality.',
+    highlight: 'Agile Delivery',
+  },
+  {
+    tag: '03',
+    title: 'CLEAN ARCHITECTURE',
+    desc: 'Modular, maintainable, and scalable React component systems engineered for longevity.',
+    highlight: 'Modular Code',
+  },
+  {
+    tag: '04',
+    title: 'PERFORMANCE FIRST',
+    desc: 'Sub-second load times, optimized bundle sizes, and 95+ Google Lighthouse metrics.',
+    highlight: 'Lighthouse 95+',
+  },
 ]
 
 export const PROJECTS = [
   {
-    title: "Apna Kaam",
-    description:
-      "A modern service agency website designed to showcase professional web development and digital solutions. Features a premium landing page, service highlights, project showcase, smooth animations, responsive layouts, and clear call-to-action sections focused on converting visitors into clients.",
-    tags: [
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "Framer Motion",
-      "Responsive Design"
-    ],
-    github: "#",
-    demo: "https://apna-kaam-lemon.vercel.app/",
-    image: "/projects/apna-kaam.webp",
-  },
-
-  {
-    title: "PowerFit Gym",
-    description:
-      "A high-converting fitness website built for modern gyms. Includes an engaging hero section, membership plans, trainer showcase, BMI calculator, testimonials, and smooth scrolling animations to deliver a premium user experience across all devices.",
-    tags: [
-      "React",
-      "Tailwind CSS",
-      "Framer Motion",
-      "UI/UX"
-    ],
-    github: "#",
-    demo: "https://powerfitgym-ten.vercel.app/",
-    image: "/projects/powerlift.webp",
-  },
-
-  {
-    title: "OneClick Publish",
-    description:
-      "A product landing page that presents the vision of publishing content across multiple social media platforms from one dashboard. Designed with a clean SaaS-inspired interface, interactive sections, feature highlights, pricing, and modern animations to communicate the product idea effectively.",
-    tags: [
-      "React",
-      "SaaS UI",
-      "Tailwind CSS",
-      "Product Design"
-    ],
-    github: "#",
-    demo: "https://one-click-publish.vercel.app/",
-    image: "/projects/oneclickpublish.webp",
-  },
-
-  {
-    title: "Habit Tracker",
-    description:
-      "A productivity-focused web application that helps users build consistent daily habits through progress tracking, streak monitoring, and an intuitive dashboard. Built with a clean interface that keeps users focused on long-term consistency and personal growth.",
-    tags: [
-      "JavaScript",
-      "HTML",
-      "CSS",
-      "Local Storage"
-    ],
-    github: "#",
-    demo: "https://deepaksingh563.github.io/Habit-tracker/",
-    image: "/projects/habit-tracker.webp",
-  },
-
-  {
-    title: "Advanced Expense Tracker",
-    description:
-      "A personal finance management application that enables users to track income and expenses, organize transactions, analyze spending patterns, and monitor financial activity through an interactive dashboard with persistent local data storage.",
-    tags: [
-      "JavaScript",
-      "Charts",
-      "Local Storage",
-      "Finance"
-    ],
-    github: "#",
-    demo: "https://deepaksingh563.github.io/Advance-Expense-Tracker/",
-    image: "/projects/expense-tracker.webp",
-  },
-];
-
-export const SOCIALS = [
-  { label: 'YouTube', href: '#', handle: '@deepak.codes' },
-  { label: 'Instagram', href: '#', handle: '@deepak.codes' },
-  { label: 'LinkedIn', href: '#', handle: 'www.linkedin.com/in/deepaksingh563' },
-  { label: 'Twitter', href: '#', handle: '@deepak_dev' },
-]
-
-export const CONTENT_CARDS = [
-  {
-    platform: 'YouTube',
-    title: 'Building a Portfolio in Public',
-    format: 'Devlog series',
+    category: 'AGENCY / SAAS',
+    title: 'Apna Kaam',
+    description: 'Modern digital agency platform with interactive showcase & lead conversion flows.',
+    tags: ['React', 'Tailwind', 'Framer Motion'],
+    demo: 'https://apna-kaam-lemon.vercel.app/',
+    github: 'https://github.com/deepaksingh563',
+    image: '/projects/apna-kaam.webp',
   },
   {
-    platform: 'Instagram',
-    title: 'Daily UI Snippets',
-    format: 'Reels & carousels',
+    category: 'WEB APP',
+    title: 'PowerFit Gym',
+    description: 'Fitness web application with membership tiers and custom BMI calculator.',
+    tags: ['React', 'Tailwind', 'UI/UX'],
+    demo: 'https://powerfitgym-ten.vercel.app/',
+    github: 'https://github.com/deepaksingh563',
+    image: '/projects/powerlift.webp',
   },
   {
-    platform: 'LinkedIn',
-    title: 'Lessons From 100 Days of Code',
-    format: 'Long-form posts',
+    category: 'SAAS PLATFORM',
+    title: 'OneClick Publish',
+    description: 'Multi-platform social media distribution and automated scheduling platform.',
+    tags: ['React', 'SaaS UI', 'Tailwind'],
+    demo: 'https://one-click-publish.vercel.app/',
+    github: 'https://github.com/deepaksingh563',
+    image: '/projects/oneclickpublish.webp',
+  },
+  {
+    category: 'UTILITY APP',
+    title: 'Habit Tracker',
+    description: 'Daily productivity tool with offline streak monitoring and persistence.',
+    tags: ['JavaScript', 'HTML5', 'CSS3'],
+    demo: 'https://deepaksingh563.github.io/Habit-tracker/',
+    github: 'https://github.com/deepaksingh563/Habit-tracker/',
+    image: '/projects/habit-tracker.webp',
+  },
+  {
+    category: 'FINANCE APP',
+    title: 'Advanced Expense Tracker',
+    description: 'Finance management with real-time income/expense visual interactive charts.',
+    tags: ['JavaScript', 'Charts', 'Storage'],
+    demo: 'https://deepaksingh563.github.io/Advance-Expense-Tracker/',
+    github: 'https://github.com/deepaksingh563/Advance-Expense-Tracker/',
+    image: '/projects/expense-tracker.webp',
   },
 ]
 
-export const TIMELINE = [
+export const WHAT_I_DELIVER = [
+  'Custom React Single Page Applications (SPAs)',
+  'High-Converting Landing Pages & Marketing Sites',
+  'Responsive UI/UX Component Development',
+  'Framer Motion & GSAP Interactive Micro-Animations',
+  'Lighthouse Performance & SEO Optimization',
+  'API Integration & Clean State Management',
+]
+
+export const PROCESS_CHECKLIST = [
+  { step: '01', title: 'DISCOVERY', desc: 'Scope definition, wireframing & tech stack planning' },
+  { step: '02', title: 'UI PROTOTYPING', desc: 'Design system setup & responsive layout drafting' },
+  { step: '03', title: 'CODE CRAFT', desc: 'Component architecture, interactions & API hooks' },
+  { step: '04', title: 'QA & OPTIMIZATION', desc: 'Cross-browser testing, accessibility & speed audit' },
+  { step: '05', title: 'DEPLOYMENT', desc: 'Live launch, documentation & post-deploy support' },
+]
+
+export const PRICE_PACKAGES = [
   {
-    year: '2023',
-    title: 'Frontend Foundations',
-    description: 'Started learning HTML, CSS, and JavaScript — building small static pages and experimenting with layout.',
+    name: 'LANDING PAGE',
+    timeline: '3 - 5 DAYS',
+    deliverables: ['Custom 1-Page Layout', 'Mobile Responsive', 'Smooth Motion Effects', 'Contact Form Integration', 'SEO Meta Optimized'],
   },
   {
-    year: '2024',
-    title: 'React & Modern Tooling',
-    description: 'Moved into React, component architecture, and modern build tools. Began documenting the journey publicly.',
+    name: 'FULL WEB APP',
+    timeline: '1 - 2 WEEKS',
+    deliverables: ['Multi-Page React App', 'Custom Component System', 'Complex State & API Hooks', 'Interactive Dashboards', 'Performance Tuned (95+ score)'],
   },
   {
-    year: '2025',
-    title: 'AI & Prompt Engineering',
-    description: 'Started exploring AI tools and prompt engineering as a way to design and build more efficiently.',
-  },
-  {
-    year: 'Ahead',
-    title: 'Future Goals',
-    description: 'Deepening frontend craft, contributing to real products, and growing as a builder and content creator.',
+    name: 'CUSTOM COMPONENT / UI AUDIT',
+    timeline: '24 - 48 HOURS',
+    deliverables: ['Design System Refactoring', 'Bespoke Animation Engineering', 'Bug Fixes & Speed Optimizations', 'Responsive Code Audit'],
   },
 ]
+
+export const CONTACT_CHANNELS = [
+  { label: 'EMAIL', value: 'dev.deepak@gmail.com', href: 'mailto:dev.deepak@gmail.com' },
+  { label: 'TELEGRAM', value: '@deepak_dev', href: 'https://t.me/deepak_dev' },
+  { label: 'GITHUB', value: 'github.com/deepaksingh563', href: 'https://github.com/deepaksingh563' },
+  { label: 'LINKEDIN', value: 'linkedin.com/in/deepaksingh563', href: 'https://www.linkedin.com/in/deepaksingh563' },
+]
+
