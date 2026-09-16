@@ -57,26 +57,26 @@ export default function Hero() {
       // Subtle mousemove parallax effect on WEB & DEVELOPER
       const handleMouseMove = (e) => {
         const { clientX, clientY } = e
-        const xPos = (clientX / window.innerWidth - 0.5) * 30
-        const yPos = (clientY / window.innerHeight - 0.5) * 20
+        const xPos = (clientX / window.innerWidth - 0.5) * 18
+        const yPos = (clientY / window.innerHeight - 0.5) * 12
 
         gsap.to(webRef.current, {
-          x: xPos * 1.2,
-          y: yPos * 0.8,
+          x: xPos * 0.6,
+          y: yPos * 0.6,
           duration: 0.6,
           ease: 'power1.out',
         })
 
         gsap.to(devRef.current, {
-          x: -xPos * 1.2,
-          y: -yPos * 0.8,
+          x: -xPos * 0.6,
+          y: -yPos * 0.6,
           duration: 0.6,
           ease: 'power1.out',
         })
 
         gsap.to(imgRef.current, {
-          x: -xPos * 0.5,
-          y: -yPos * 0.5,
+          x: -xPos * 0.3,
+          y: -yPos * 0.3,
           duration: 1,
           ease: 'power1.out',
         })
@@ -117,14 +117,14 @@ export default function Hero() {
       </div>
 
       {/* Center Typographic Focal Point with Left & Right Swipe */}
-      <div className="relative z-10 my-auto text-center py-6 w-full max-w-5xl mx-auto px-2 sm:px-4">
-        <p className="text-xs sm:text-sm md:text-base font-display uppercase tracking-[0.3em] sm:tracking-[0.4em] text-neutral-300 mb-3 sm:mb-4 font-semibold">
+      <div className="relative z-10 my-auto text-center py-6 w-full max-w-7xl mx-auto px-4 sm:px-8">
+        <p className="text-xs sm:text-sm md:text-base font-display uppercase tracking-[0.25em] sm:tracking-[0.35em] text-neutral-300 mb-3 sm:mb-4 font-semibold">
           welcome to my portfolio
         </p>
 
         {/* Big Kinetic Title: WEB (Left Swipe) + DEVELOPER (Right Swipe) */}
-        <div className="overflow-hidden py-1 mb-4 sm:mb-5">
-          <h1 className="font-wide text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-[0.06em] sm:tracking-[0.1em] text-white leading-none drop-shadow-[0_6px_35px_rgba(0,0,0,0.95)] flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 md:gap-6">
+        <div className="py-2 mb-4 sm:mb-5 w-full flex items-center justify-center">
+          <h1 className="font-wide text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-normal sm:tracking-wider text-white leading-tight drop-shadow-[0_8px_40px_rgba(0,0,0,0.95)] flex flex-wrap sm:flex-nowrap items-center justify-center gap-3 sm:gap-4 md:gap-6 w-full">
             <span
               ref={webRef}
               className="inline-block will-change-transform text-white shrink-0"
