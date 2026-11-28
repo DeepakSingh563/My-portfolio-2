@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -6,7 +6,6 @@ import {
   SiJavascript,
   SiTailwindcss,
   SiHtml5,
-  SiCss,
   SiGit,
   SiVite,
   SiFramer,
@@ -50,71 +49,86 @@ export default function About() {
   const cardRef = useRef(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Entrance animation on scroll
-      gsap.from('.about-reveal', {
-        y: 35,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      })
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const hasFinePointer = window.matchMedia('(pointer: fine)').matches
+    const cleanups = []
 
-      // Infinite Seamless Horizontal Marquee Loop for Tech Stack
-      const marqueeTrack = marqueeRef.current
-      if (marqueeTrack) {
-        const loop = gsap.to(marqueeTrack, {
-          xPercent: -50,
-          repeat: -1,
-          duration: 22,
-          ease: 'none',
+    const ctx = gsap.context(() => {
+      if (!prefersReducedMotion) {
+        // Entrance animation on scroll (GPU-composited transform + opacity)
+        gsap.from('.about-reveal', {
+          y: 28,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: 'power3.out',
+          force3D: true,
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 82%',
+            once: true,
+          },
         })
 
-        // Pause/slow on hover
-        const handleEnter = () => gsap.to(loop, { timeScale: 0.1, duration: 0.3 })
-        const handleLeave = () => gsap.to(loop, { timeScale: 1, duration: 0.3 })
+        // Infinite Seamless Horizontal Marquee Loop for Tech Stack
+        const marqueeTrack = marqueeRef.current
+        const marqueeContainer = marqueeTrack?.parentElement
+        if (marqueeTrack && marqueeContainer) {
+          const loop = gsap.to(marqueeTrack, {
+            xPercent: -50,
+            repeat: -1,
+            duration: 24,
+            ease: 'none',
+            force3D: true,
+          })
 
-        marqueeTrack.parentElement.addEventListener('mouseenter', handleEnter)
-        marqueeTrack.parentElement.addEventListener('mouseleave', handleLeave)
+          const handleEnter = () => gsap.to(loop, { timeScale: 0.15, duration: 0.4, ease: 'power2.out', overwrite: 'auto' })
+          const handleLeave = () => gsap.to(loop, { timeScale: 1, duration: 0.4, ease: 'power2.out', overwrite: 'auto' })
+
+          marqueeContainer.addEventListener('mouseenter', handleEnter)
+          marqueeContainer.addEventListener('mouseleave', handleLeave)
+          cleanups.push(() => {
+            marqueeContainer.removeEventListener('mouseenter', handleEnter)
+            marqueeContainer.removeEventListener('mouseleave', handleLeave)
+          })
+        }
       }
 
-      // Interactive 3D tilt on portrait card
+      // Interactive 3D tilt on portrait card with zero-allocation quickTo
       const portrait = cardRef.current
-      if (portrait) {
+      if (portrait && hasFinePointer && !prefersReducedMotion) {
+        gsap.set(portrait, { transformPerspective: 700, force3D: true })
+        const quickRotY = gsap.quickTo(portrait, 'rotationY', { duration: 0.35, ease: 'power3.out' })
+        const quickRotX = gsap.quickTo(portrait, 'rotationX', { duration: 0.35, ease: 'power3.out' })
+
         const handleMouseMove = (e) => {
           const rect = portrait.getBoundingClientRect()
           const x = (e.clientX - rect.left) / rect.width - 0.5
           const y = (e.clientY - rect.top) / rect.height - 0.5
 
-          gsap.to(portrait, {
-            rotationY: x * 18,
-            rotationX: -y * 18,
-            transformPerspective: 700,
-            duration: 0.3,
-            ease: 'power1.out',
-          })
+          quickRotY(x * 18)
+          quickRotX(-y * 18)
         }
 
         const handleMouseLeave = () => {
-          gsap.to(portrait, {
-            rotationY: 0,
-            rotationX: 0,
-            duration: 0.5,
-            ease: 'power2.out',
-          })
+          quickRotY(0)
+          quickRotX(0)
         }
 
-        portrait.addEventListener('mousemove', handleMouseMove)
+        portrait.addEventListener('mousemove', handleMouseMove, { passive: true })
         portrait.addEventListener('mouseleave', handleMouseLeave)
+        cleanups.push(() => {
+          portrait.removeEventListener('mousemove', handleMouseMove)
+          portrait.removeEventListener('mouseleave', handleMouseLeave)
+        })
       }
     }, sectionRef)
 
-    return () => ctx.revert()
+    return () => {
+      cleanups.forEach((fn) => fn())
+      ctx.revert()
+    }
   }, [])
 
   return (
@@ -231,13 +245,13 @@ export default function About() {
                 return (
                   <div
                     key={st.label}
-                    className="p-4 rounded-xl border border-white/10 bg-[#0E111B]/80 backdrop-blur-sm hover:border-accent-cyan/50 hover:bg-[#131724] transition-all duration-300 shadow-md group min-w-0"
+                    className="p-4 rounded-xl border border-white/10 bg-[#0E111B]/80 backdrop-blur-sm hover:border-accent-cyan/50 hover:bg-[#131724] hover:-translate-y-0.5 transition-[transform,border-color,background-color] duration-300 ease-out shadow-md group min-w-0"
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className={`font-wide text-xl sm:text-2xl font-black ${st.color}`}>
                         {st.value}
                       </span>
-                      <Icon className={`text-lg ${st.color} group-hover:scale-110 transition-transform`} />
+                      <Icon className={`text-lg ${st.color} group-hover:scale-110 transition-transform duration-300 ease-out`} />
                     </div>
                     <p className="font-mono text-xs text-neutral-300 uppercase tracking-wide truncate">
                       {st.label}
@@ -274,9 +288,9 @@ export default function About() {
                     return (
                       <div
                         key={`${item.name}-${idx}`}
-                        className="rounded-xl border border-white/10 bg-[#121522] px-4 py-2.5 font-mono text-xs font-semibold text-white flex items-center gap-3 hover:border-accent-cyan hover:bg-[#1A1E30] transition-all shrink-0 shadow-lg group"
+                        className="rounded-xl border border-white/10 bg-[#121522] px-4 py-2.5 font-mono text-xs font-semibold text-white flex items-center gap-3 hover:border-accent-cyan hover:bg-[#1A1E30] transition-[border-color,background-color] duration-300 ease-out shrink-0 shadow-lg group"
                       >
-                        <Icon className={`text-lg ${item.color} group-hover:scale-110 transition-transform`} />
+                        <Icon className={`text-lg ${item.color} group-hover:scale-110 transition-transform duration-300 ease-out`} />
                         <div>
                           <p className="tracking-wide text-white">{item.name}</p>
                           <p className="text-[9px] text-neutral-400 font-mono">{item.tag}</p>
@@ -301,7 +315,9 @@ export default function About() {
                 <img
                   src={profilePhoto}
                   alt={PROFILE.fullName}
-                  className="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 transition-[filter] duration-500 ease-out"
                 />
                 <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-2xl" />
               </div>
@@ -321,7 +337,7 @@ export default function About() {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 text-neutral-200 hover:text-white hover:underline transition-colors"
+                className="flex items-center gap-1.5 text-neutral-200 hover:text-white hover:underline transition-colors duration-200"
               >
                 <span>GITHUB</span>
                 <HiOutlineArrowUpRight className="text-sm" />
@@ -331,7 +347,7 @@ export default function About() {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 text-neutral-200 hover:text-white hover:underline transition-colors"
+                className="flex items-center gap-1.5 text-neutral-200 hover:text-white hover:underline transition-colors duration-200"
               >
                 <span>LINKEDIN</span>
                 <HiOutlineArrowUpRight className="text-sm" />
@@ -339,7 +355,7 @@ export default function About() {
               <span className="text-neutral-700">|</span>
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="flex items-center gap-1.5 text-accent-cyan hover:text-white transition-colors"
+                className="flex items-center gap-1.5 text-accent-cyan hover:text-white transition-colors duration-200"
               >
                 <span>EMAIL</span>
                 <HiOutlineArrowUpRight className="text-sm" />

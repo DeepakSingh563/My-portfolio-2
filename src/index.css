@@ -19,8 +19,24 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
@@ -129,7 +145,11 @@ body {
   background: #0D0F16;
   border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 12px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.35s ease;
 }
 .wireframe-cell:hover {
   border-color: rgba(0, 240, 255, 0.4);

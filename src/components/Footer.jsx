@@ -1,8 +1,11 @@
 import { PROFILE } from '../constants'
+import { useSmoothScroll } from '../context/SmoothScrollContext'
 
 export default function Footer() {
+  const { scrollTo } = useSmoothScroll()
+
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    scrollTo(0)
   }
 
   return (
@@ -13,15 +16,15 @@ export default function Footer() {
         </div>
 
         <div className="flex items-center gap-8 font-semibold">
-          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="hover:text-white transition-colors duration-200">
             GITHUB
           </a>
-          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="hover:text-white transition-colors duration-200">
             LINKEDIN
           </a>
           <button
             onClick={scrollToTop}
-            className="text-white hover:text-accent-cyan uppercase cursor-pointer transition-colors"
+            className="text-white hover:text-accent-cyan uppercase cursor-pointer transition-colors duration-200 active:scale-[0.98]"
           >
             [ BACK TO TOP ↑ ]
           </button>

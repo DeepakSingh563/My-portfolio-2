@@ -1,3 +1,5 @@
+import { MotionConfig } from 'framer-motion'
+import { SmoothScrollProvider } from './context/SmoothScrollContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Hero from './sections/Hero'
@@ -8,25 +10,29 @@ import Contact from './sections/Contact'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-bg text-text-primary selection:bg-white selection:text-black">
-      <Navbar />
-      <main className="pt-16 pb-12">
-        {/* Cover Hero */}
-        <Hero />
+    <MotionConfig reducedMotion="user">
+      <SmoothScrollProvider>
+        <div className="min-h-screen bg-bg text-text-primary selection:bg-white selection:text-black">
+          <Navbar />
+          <main className="pt-16 pb-12">
+            {/* Cover Hero */}
+            <Hero />
 
-        {/* Section 01: About Me */}
-        <About />
+            {/* Section 01: About Me */}
+            <About />
 
-        {/* Section 02: My Works */}
-        <Projects />
+            {/* Section 02: My Works */}
+            <Projects />
 
-        {/* Section 03: Work With Me */}
-        <WorkWithMe />
+            {/* Section 03: Work With Me */}
+            <WorkWithMe />
 
-        {/* Section 04: Contacts */}
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+            {/* Section 04: Contacts */}
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+      </SmoothScrollProvider>
+    </MotionConfig>
   )
 }
