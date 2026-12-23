@@ -7,6 +7,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const SmoothScrollContext = createContext({
   scrollTo: () => {},
+  refresh: () => {},
 })
 
 export function useSmoothScroll() {
@@ -16,12 +17,17 @@ export function useSmoothScroll() {
 export function SmoothScrollProvider({ children }) {
   const lenisRef = useRef(null)
 
+  const refresh = useCallback(() => {
+    lenisRef.current?.resize()
+    ScrollTrigger.refresh()
+  }, [])
+
   const scrollTo = useCallback((target, options = {}) => {
     const lenis = lenisRef.current
     if (lenis) {
       lenis.scrollTo(target, {
         offset: target === 0 || target === '#hero' ? 0 : -72,
-        duration: 1.2,
+        duration: 1.25,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         ...options,
       })
@@ -41,11 +47,11 @@ export function SmoothScrollProvider({ children }) {
     if (prefersReducedMotion) return
 
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.35,
+      syncTouch: false,
       autoRaf: false,
     })
 
@@ -58,6 +64,24 @@ export function SmoothScrollProvider({ children }) {
 
     gsap.ticker.add(rafUpdate)
     gsap.ticker.lagSmoothing(0)
+
+    // Keep Lenis & ScrollTrigger synced whenever layout height changes (e.g. project filters, fonts, images)
+    let resizeTimer = null
+    const resizeObserver = new ResizeObserver(() => {
+      clearTimeout(resizeTimer)
+      resizeTimer = setTimeout(() => {
+        lenis.resize()
+        ScrollTrigger.refresh()
+      }, 120)
+    })
+    resizeObserver.observe(document.body)
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        lenis.resize()
+        ScrollTrigger.refresh()
+      })
+    }
 
     // Smoothly intercept in-page anchor links so every nav & CTA click uses Lenis
     const handleAnchorClick = (e) => {
@@ -76,6 +100,8 @@ export function SmoothScrollProvider({ children }) {
     document.addEventListener('click', handleAnchorClick)
 
     return () => {
+      clearTimeout(resizeTimer)
+      resizeObserver.disconnect()
       document.removeEventListener('click', handleAnchorClick)
       gsap.ticker.remove(rafUpdate)
       lenis.destroy()
@@ -84,7 +110,7 @@ export function SmoothScrollProvider({ children }) {
   }, [scrollTo])
 
   return (
-    <SmoothScrollContext.Provider value={{ scrollTo }}>
+    <SmoothScrollContext.Provider value={{ scrollTo, refresh }}>
       {children}
     </SmoothScrollContext.Provider>
   )
