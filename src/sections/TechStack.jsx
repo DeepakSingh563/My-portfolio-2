@@ -31,28 +31,28 @@ import { CONCEPTS, LEARNING_NEXT, TECH_GROUPS } from '../constants'
 gsap.registerPlugin(ScrollTrigger)
 
 const ICON_MAP = {
-  'C++': { Icon: SiCplusplus, color: 'text-[#00599C]' },
-  JavaScript: { Icon: SiJavascript, color: 'text-[#F7DF1E]' },
-  'Node.js': { Icon: SiNodedotjs, color: 'text-[#339933]' },
-  'Express.js': { Icon: SiExpress, color: 'text-white' },
-  MongoDB: { Icon: SiMongodb, color: 'text-[#47A248]' },
-  JWT: { Icon: SiJsonwebtokens, color: 'text-[#D63AFF]' },
-  Postman: { Icon: SiPostman, color: 'text-[#FF6C37]' },
-  React: { Icon: SiReact, color: 'text-[#61DAFB]' },
-  HTML5: { Icon: SiHtml5, color: 'text-[#E34F26]' },
-  CSS3: { Icon: SiCss, color: 'text-[#1572B6]' },
+  'C++': { Icon: SiCplusplus, color: 'text-[#60A5FA]' },
+  JavaScript: { Icon: SiJavascript, color: 'text-[#FBBF24]' },
+  'Node.js': { Icon: SiNodedotjs, color: 'text-[#4ADE80]' },
+  'Express.js': { Icon: SiExpress, color: 'text-text-primary' },
+  MongoDB: { Icon: SiMongodb, color: 'text-[#4ADE80]' },
+  JWT: { Icon: SiJsonwebtokens, color: 'text-[#C084FC]' },
+  Postman: { Icon: SiPostman, color: 'text-[#FB923C]' },
+  React: { Icon: SiReact, color: 'text-[#38BDF8]' },
+  HTML5: { Icon: SiHtml5, color: 'text-[#F97316]' },
+  CSS3: { Icon: SiCss, color: 'text-[#60A5FA]' },
   'Tailwind CSS': { Icon: SiTailwindcss, color: 'text-[#38BDF8]' },
-  GSAP: { Icon: SiGreensock, color: 'text-[#88CE02]' },
-  Git: { Icon: SiGit, color: 'text-[#F05032]' },
-  GitHub: { Icon: SiGithub, color: 'text-white' },
-  'VS Code': { Icon: VscVscode, color: 'text-[#007ACC]' },
-  Linux: { Icon: SiLinux, color: 'text-[#FCC624]' },
-  npm: { Icon: SiNpm, color: 'text-[#CB3837]' },
-  Vercel: { Icon: SiVercel, color: 'text-white' },
-  Docker: { Icon: SiDocker, color: 'text-[#2496ED]' },
-  Redis: { Icon: SiRedis, color: 'text-[#DC382D]' },
-  TypeScript: { Icon: SiTypescript, color: 'text-[#3178C6]' },
-  Vite: { Icon: SiVite, color: 'text-[#646CFF]' },
+  GSAP: { Icon: SiGreensock, color: 'text-[#A3E635]' },
+  Git: { Icon: SiGit, color: 'text-[#F97316]' },
+  GitHub: { Icon: SiGithub, color: 'text-text-primary' },
+  'VS Code': { Icon: VscVscode, color: 'text-[#38BDF8]' },
+  Linux: { Icon: SiLinux, color: 'text-[#FBBF24]' },
+  npm: { Icon: SiNpm, color: 'text-[#F87171]' },
+  Vercel: { Icon: SiVercel, color: 'text-text-primary' },
+  Docker: { Icon: SiDocker, color: 'text-[#38BDF8]' },
+  Redis: { Icon: SiRedis, color: 'text-[#F87171]' },
+  TypeScript: { Icon: SiTypescript, color: 'text-[#60A5FA]' },
+  Vite: { Icon: SiVite, color: 'text-[#A78BFA]' },
 }
 
 export default function TechStack() {
@@ -106,7 +106,7 @@ export default function TechStack() {
       id="stack"
       ref={sectionRef}
       aria-labelledby="stack-heading"
-      className="border-b border-slate-800/80 py-20 sm:py-28 bg-[#04091A]"
+      className="border-b border-border py-20 sm:py-28 bg-bg-surface"
     >
       <div className="container-xl grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         
@@ -116,11 +116,11 @@ export default function TechStack() {
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent-soft font-semibold">
               02 // FAVORITE TECH &amp; CONCEPTS
             </p>
-            <h2 id="stack-heading" className="font-wide text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+            <h2 id="stack-heading" className="font-wide text-3xl sm:text-4xl font-bold tracking-tight text-text-primary leading-tight">
               Tools, Languages <br />
-              <span className="text-slate-400">&amp; Architecture.</span>
+              <span className="text-text-muted">&amp; Architecture.</span>
             </h2>
-            <p className="font-body text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p className="font-body text-sm sm:text-base text-text-secondary leading-relaxed">
               The languages, backend frameworks, GSAP motion libraries, and engineering concepts I build with daily.
             </p>
           </div>
@@ -137,8 +137,8 @@ export default function TechStack() {
                   onClick={() => setSelectedGroup(tab.id)}
                   className={`relative min-h-[38px] px-3.5 py-1.5 rounded-md font-mono text-xs tracking-wider transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-accent text-[#020617] font-bold'
-                      : 'border border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-600 hover:text-white'
+                      ? 'bg-accent text-bg font-bold'
+                      : 'border border-border bg-bg text-text-secondary hover:border-text-muted hover:text-text-primary'
                   }`}
                 >
                   {tab.label}
@@ -148,15 +148,15 @@ export default function TechStack() {
           </div>
 
           {/* Core Engineering Concepts */}
-          <div className="pt-4 border-t border-slate-800/80 space-y-3">
-            <p className="font-mono text-xs uppercase tracking-widest text-slate-400">
+          <div className="pt-4 border-t border-border space-y-3">
+            <p className="font-mono text-xs uppercase tracking-widest text-text-muted">
               Concepts I Work With
             </p>
             <div className="flex flex-wrap gap-2">
               {CONCEPTS.map((concept) => (
                 <span
                   key={concept}
-                  className="px-2.5 py-1 rounded border border-slate-800 bg-slate-900/80 font-mono text-xs text-slate-200"
+                  className="px-2.5 py-1 rounded border border-border bg-bg font-mono text-xs text-text-secondary"
                 >
                   {concept}
                 </span>
@@ -170,11 +170,11 @@ export default function TechStack() {
           <div className="stack-grid space-y-10">
             {visibleGroups.map((group) => (
               <div key={group.id} className="space-y-4">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
-                  <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-slate-300 font-semibold">
+                <div className="flex items-center justify-between border-b border-border pb-2.5">
+                  <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-text-secondary font-semibold">
                     {group.label}
                   </h3>
-                  <span className="font-mono text-xs text-slate-500 tabular-nums">
+                  <span className="font-mono text-xs text-text-muted tabular-nums">
                     {group.items.length} tools
                   </span>
                 </div>
@@ -187,7 +187,7 @@ export default function TechStack() {
                       <motion.div
                         key={name}
                         layout
-                        className="stack-item p-3.5 rounded-md border border-slate-800/90 bg-[#090E1C]/80 hover:border-accent/60 hover:bg-[#0F172A] transition-colors duration-200 flex items-center gap-3 group"
+                        className="stack-item p-3.5 rounded-md border border-border bg-bg/90 hover:border-accent/70 hover:bg-bg-elevated transition-colors duration-200 flex items-center gap-3 group"
                       >
                         {Icon && (
                           <Icon
@@ -195,7 +195,7 @@ export default function TechStack() {
                             className={`text-xl shrink-0 ${entry.color} group-hover:scale-110 transition-transform duration-200`}
                           />
                         )}
-                        <span className="font-mono text-xs sm:text-sm text-slate-100 font-medium truncate">
+                        <span className="font-mono text-xs sm:text-sm text-text-primary font-medium truncate">
                           {name}
                         </span>
                       </motion.div>
@@ -207,15 +207,15 @@ export default function TechStack() {
           </div>
 
           {/* Learning Next */}
-          <div className="learning-list pt-6 border-t border-slate-800/80 space-y-4">
+          <div className="learning-list pt-6 border-t border-border space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-accent-soft font-semibold">
                 Learning Next // Roadmap
               </h3>
-              <span className="font-mono text-xs text-slate-400">2026 Focus</span>
+              <span className="font-mono text-xs text-text-muted">2026 Focus</span>
             </div>
 
-            <div className="divide-y divide-slate-800/80 border-t border-b border-slate-800/80">
+            <div className="divide-y divide-border border-t border-b border-border">
               {LEARNING_NEXT.map((item) => {
                 const entry = ICON_MAP[item.name]
                 const Icon = entry?.Icon
@@ -226,9 +226,9 @@ export default function TechStack() {
                   >
                     <div className="flex items-center gap-3">
                       {Icon && <Icon aria-hidden="true" className={`text-lg ${entry.color}`} />}
-                      <span className="font-wide text-sm font-semibold text-white">{item.name}</span>
+                      <span className="font-wide text-sm font-semibold text-text-primary">{item.name}</span>
                     </div>
-                    <span className="font-body text-sm text-slate-300">{item.focus}</span>
+                    <span className="font-body text-sm text-text-secondary">{item.focus}</span>
                   </div>
                 )
               })}

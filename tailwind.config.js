@@ -4,16 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#020617',
-        'bg-surface': '#090E1C',
-        'bg-elevated': '#0F172A',
-        'text-primary': '#F8FAFC',
-        'text-secondary': '#CBD5E1',
-        'text-muted': '#94A3B8',
-        border: 'rgba(148, 163, 184, 0.16)',
-        accent: '#22C55E',
-        'accent-soft': '#4ADE80',
-        'accent-sky': '#38BDF8',
+        bg: '#11100F',
+        'bg-surface': '#171513',
+        'bg-elevated': '#1F1C19',
+        'text-primary': '#FAFAF9',
+        'text-secondary': '#D6D3D1',
+        'text-muted': '#A8A29E',
+        border: 'rgba(214, 211, 209, 0.14)',
+        accent: '#F59E0B',
+        'accent-soft': '#FBBF24',
+        'accent-secondary': '#A78BFA',
       },
       fontFamily: {
         wide: ['"Space Grotesk"', '"Inter"', 'sans-serif'],

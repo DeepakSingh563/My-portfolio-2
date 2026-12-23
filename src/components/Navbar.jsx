@@ -57,21 +57,21 @@ export default function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 h-16 flex items-center transition-[background-color,border-color] duration-250 ease-out border-b ${
         scrolled
-          ? 'bg-[#020617]/90 backdrop-blur-md border-slate-800'
-          : 'bg-[#020617]/60 backdrop-blur-sm border-slate-800/40'
+          ? 'bg-bg/92 backdrop-blur-md border-border'
+          : 'bg-bg/65 backdrop-blur-sm border-border/50'
       }`}
     >
       <nav className="container-xl w-full flex items-center justify-between gap-4" aria-label="Primary Navigation">
         {/* Brand */}
         <a
           href="#hero"
-          className="font-mono text-sm font-bold tracking-wider text-white hover:text-accent-soft transition-colors flex items-center gap-2.5 min-h-[40px]"
+          className="font-mono text-sm font-bold tracking-wider text-text-primary hover:text-accent-soft transition-colors flex items-center gap-2.5 min-h-[40px]"
         >
           <span aria-hidden="true" className="w-2 h-2 rounded-sm bg-accent inline-block" />
           <span>{PROFILE.fullName.toUpperCase()}</span>
         </a>
 
-        {/* Desktop Links with Swiss Underline */}
+        {/* Desktop Links with Architectural Underline */}
         <ul className="hidden md:flex items-center gap-7">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href
@@ -81,7 +81,7 @@ export default function Navbar() {
                   href={link.href}
                   aria-current={isActive ? 'location' : undefined}
                   className={`font-mono text-xs tracking-widest transition-colors duration-200 ${
-                    isActive ? 'text-accent-soft font-semibold' : 'text-slate-300 hover:text-white'
+                    isActive ? 'text-accent-soft font-semibold' : 'text-text-secondary hover:text-text-primary'
                   }`}
                 >
                   {link.label}
@@ -105,13 +105,13 @@ export default function Navbar() {
             href={PROFILE.github}
             target="_blank"
             rel="noreferrer"
-            className="min-h-[38px] inline-flex items-center rounded-md border border-slate-700 bg-slate-900/80 px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider text-slate-200 hover:text-white hover:border-slate-500 transition-colors duration-200"
+            className="min-h-[38px] inline-flex items-center rounded-md border border-border bg-bg-surface px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider text-text-secondary hover:text-text-primary hover:border-text-muted transition-colors duration-200"
           >
             GitHub
           </a>
           <a
             href="#contact"
-            className="min-h-[38px] inline-flex items-center rounded-md bg-accent px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#020617] hover:bg-accent-soft transition-colors duration-200"
+            className="min-h-[38px] inline-flex items-center rounded-md bg-accent px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-bg hover:bg-accent-soft transition-colors duration-200"
           >
             Connect
           </a>
@@ -120,7 +120,7 @@ export default function Navbar() {
         {/* Mobile Trigger */}
         <button
           type="button"
-          className="md:hidden text-white min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-md hover:bg-slate-800/70 transition-colors cursor-pointer"
+          className="md:hidden text-text-primary min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-md hover:bg-bg-elevated transition-colors cursor-pointer"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-nav-drawer"
@@ -134,7 +134,7 @@ export default function Navbar() {
       <motion.div
         style={{ scaleX }}
         aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-accent to-accent-sky pointer-events-none"
+        className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-accent to-accent-secondary pointer-events-none"
       />
 
       {/* Mobile Drawer */}
@@ -146,7 +146,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden absolute top-16 inset-x-0 bg-[#020617]/95 backdrop-blur-lg border-b border-slate-800 overflow-hidden px-6 py-5"
+            className="md:hidden absolute top-16 inset-x-0 bg-bg/95 backdrop-blur-lg border-b border-border overflow-hidden px-6 py-5"
           >
             <ul className="flex flex-col gap-1.5 font-mono text-sm uppercase tracking-widest">
               {NAV_LINKS.map((link) => {
@@ -159,8 +159,8 @@ export default function Navbar() {
                       aria-current={isActive ? 'location' : undefined}
                       className={`min-h-[44px] flex items-center justify-between px-3 rounded-md transition-colors ${
                         isActive
-                          ? 'bg-accent/15 text-accent-soft font-bold border border-accent/30'
-                          : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                          ? 'bg-accent/15 text-accent-soft font-bold border border-accent/35'
+                          : 'text-text-secondary hover:text-text-primary hover:bg-bg-elevated'
                       }`}
                     >
                       <span>{link.label}</span>
@@ -174,14 +174,14 @@ export default function Navbar() {
                   href={PROFILE.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-1/2 min-h-[44px] inline-flex items-center justify-center rounded-md border border-slate-700 text-sm text-white font-mono hover:border-slate-500 transition-colors"
+                  className="w-1/2 min-h-[44px] inline-flex items-center justify-center rounded-md border border-border text-sm text-text-primary font-mono hover:border-text-muted transition-colors"
                 >
                   GITHUB
                 </a>
                 <a
                   href="#contact"
                   onClick={() => setOpen(false)}
-                  className="w-1/2 min-h-[44px] inline-flex items-center justify-center rounded-md bg-accent text-sm text-[#020617] font-mono font-bold hover:bg-accent-soft transition-colors"
+                  className="w-1/2 min-h-[44px] inline-flex items-center justify-center rounded-md bg-accent text-sm text-bg font-mono font-bold hover:bg-accent-soft transition-colors"
                 >
                   CONNECT
                 </a>

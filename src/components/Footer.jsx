@@ -34,12 +34,12 @@ export default function Footer() {
   }, [])
 
   return (
-    <footer ref={footerRef} className="bg-[#020617] border-t border-slate-800/80 py-10 text-slate-300 font-mono text-xs sm:text-sm">
+    <footer ref={footerRef} className="bg-bg border-t border-border py-10 text-text-secondary font-mono text-xs sm:text-sm">
       <div className="footer-reveal container-xl flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="text-center sm:text-left">
-          <span className="text-white font-bold">{PROFILE.fullName}</span>{' '}
-          <span aria-hidden="true" className="text-slate-600">//</span>{' '}
-          <span className="text-slate-400">{PROFILE.degree} • {PROFILE.role}</span>
+          <span className="text-text-primary font-bold">{PROFILE.fullName}</span>{' '}
+          <span aria-hidden="true" className="text-text-muted">//</span>{' '}
+          <span className="text-text-muted">{PROFILE.degree} • {PROFILE.role}</span>
         </div>
 
         <nav aria-label="Footer Navigation" className="flex flex-wrap items-center justify-center gap-6 font-semibold">
@@ -47,7 +47,7 @@ export default function Footer() {
             href={PROFILE.website}
             target="_blank"
             rel="noreferrer"
-            className="min-h-[40px] inline-flex items-center hover:text-white transition-colors"
+            className="min-h-[40px] inline-flex items-center hover:text-text-primary transition-colors"
           >
             Portfolio
           </a>
@@ -55,7 +55,7 @@ export default function Footer() {
             href={PROFILE.github}
             target="_blank"
             rel="noreferrer"
-            className="min-h-[40px] inline-flex items-center hover:text-white transition-colors"
+            className="min-h-[40px] inline-flex items-center hover:text-text-primary transition-colors"
           >
             GitHub
           </a>
@@ -63,7 +63,7 @@ export default function Footer() {
             href={PROFILE.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="min-h-[40px] inline-flex items-center hover:text-white transition-colors"
+            className="min-h-[40px] inline-flex items-center hover:text-text-primary transition-colors"
           >
             LinkedIn
           </a>
@@ -71,7 +71,7 @@ export default function Footer() {
             type="button"
             onClick={() => scrollTo(0)}
             aria-label="Scroll back to top"
-            className="min-h-[40px] inline-flex items-center text-accent-soft hover:text-white uppercase cursor-pointer transition-colors"
+            className="min-h-[40px] inline-flex items-center text-accent-soft hover:text-text-primary uppercase cursor-pointer transition-colors"
           >
             [ Top ↑ ]
           </button>

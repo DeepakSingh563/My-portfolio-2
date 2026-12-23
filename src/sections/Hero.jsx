@@ -101,18 +101,18 @@ export default function Hero() {
       id="hero"
       ref={containerRef}
       aria-label="Introduction"
-      className="relative min-h-[calc(100dvh-4rem)] flex flex-col justify-between bg-bg swiss-grid-bg border-b border-slate-800/80"
+      className="relative min-h-[calc(100dvh-4rem)] flex flex-col justify-between bg-bg swiss-grid-bg border-b border-border"
     >
       {/* Top Architectural Status Strip */}
-      <div className="border-b border-slate-800/80 bg-[#020617]/80">
-        <div className="container-xl py-3 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-slate-300">
+      <div className="border-b border-border bg-bg/85">
+        <div className="container-xl py-3 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-text-secondary">
           <div className="flex items-center gap-2.5">
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-accent" />
-            <span className="text-white font-semibold">{PROFILE.degree}</span>
-            <span aria-hidden="true" className="text-slate-600">•</span>
+            <span className="text-text-primary font-semibold">{PROFILE.degree}</span>
+            <span aria-hidden="true" className="text-text-muted">•</span>
             <span className="text-accent-soft">{TYPING_LINES[lineIndex]}</span>
           </div>
-          <div className="flex items-center gap-4 text-slate-400">
+          <div className="flex items-center gap-4 text-text-muted">
             <span>Node.js</span>
             <span>Express</span>
             <span>MongoDB</span>
@@ -127,17 +127,17 @@ export default function Hero() {
           
           {/* Left 7 Cols: Statement & Actions */}
           <div className="lg:col-span-7 space-y-7">
-            <div className="hero-anim inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-slate-800 bg-slate-900/70 font-mono text-xs text-slate-200">
+            <div className="hero-anim inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-border bg-bg-surface font-mono text-xs text-text-secondary">
               <HiOutlineCommandLine aria-hidden="true" className="text-accent-soft text-sm" />
               <span>Hello there! I&apos;m {PROFILE.fullName}</span>
             </div>
 
             <div className="hero-anim space-y-3">
-              <h1 className="font-wide text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight text-white leading-[1.04]">
+              <h1 className="font-wide text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight text-text-primary leading-[1.04]">
                 BACKEND SYSTEMS. <br />
                 <span className="text-accent-soft">GSAP INTERFACES.</span>
               </h1>
-              <p className="font-body text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+              <p className="font-body text-base sm:text-lg text-text-secondary max-w-2xl leading-relaxed">
                 {PROFILE.tagline}
               </p>
             </div>
@@ -146,7 +146,7 @@ export default function Hero() {
             <div className="hero-anim flex flex-wrap items-center gap-3.5">
               <a
                 href="#works"
-                className="min-h-[48px] inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-[#020617] hover:bg-accent-soft active:scale-[0.98] transition-[transform,background-color] duration-200"
+                className="min-h-[48px] inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-bg hover:bg-accent-soft active:scale-[0.98] transition-[transform,background-color] duration-200"
               >
                 <span>Explore Projects</span>
                 <HiOutlineArrowUpRight aria-hidden="true" className="text-base" />
@@ -155,7 +155,7 @@ export default function Hero() {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="min-h-[48px] inline-flex items-center gap-2 rounded-md border border-slate-700 bg-slate-900/70 px-6 py-3 font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-100 hover:border-accent-soft hover:text-white active:scale-[0.98] transition-[transform,border-color] duration-200"
+                className="min-h-[48px] inline-flex items-center gap-2 rounded-md border border-border bg-bg-surface px-6 py-3 font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-text-primary hover:border-accent-soft hover:text-accent-soft active:scale-[0.98] transition-[transform,border-color,color] duration-200"
               >
                 <span>LinkedIn</span>
                 <HiOutlineArrowUpRight aria-hidden="true" className="text-base" />
@@ -164,27 +164,27 @@ export default function Hero() {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noreferrer"
-                className="min-h-[48px] inline-flex items-center gap-2 rounded-md border border-slate-800 px-5 py-3 font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-300 hover:text-white hover:border-slate-600 transition-colors duration-200"
+                className="min-h-[48px] inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-text-secondary hover:text-text-primary hover:border-text-muted transition-colors duration-200"
               >
                 <span>GitHub</span>
               </a>
             </div>
 
             {/* Philosophy Quote */}
-            <blockquote className="hero-anim border-l-2 border-accent pl-4 py-1 font-mono text-xs sm:text-sm text-slate-300 italic">
+            <blockquote className="hero-anim border-l-2 border-accent pl-4 py-1 font-mono text-xs sm:text-sm text-text-secondary italic">
               &ldquo;{PROFILE.quote}&rdquo;
             </blockquote>
           </div>
 
           {/* Right 5 Cols: Clean Architectural Portrait & Quick Stack Index */}
           <div className="lg:col-span-5 hero-frame">
-            <div className="rounded-lg border border-slate-800 bg-bg-surface overflow-hidden shadow-2xl">
-              <div className="px-4 py-2.5 border-b border-slate-800 flex items-center justify-between font-mono text-xs text-slate-400">
+            <div className="rounded-lg border border-border bg-bg-surface overflow-hidden shadow-2xl">
+              <div className="px-4 py-2.5 border-b border-border flex items-center justify-between font-mono text-xs text-text-muted">
                 <span>@DeepakSingh563</span>
                 <span className="text-accent-soft font-semibold">B.TECH CSE</span>
               </div>
 
-              <div className="relative aspect-[4/4.2] overflow-hidden bg-slate-950">
+              <div className="relative aspect-[4/4.2] overflow-hidden bg-bg">
                 <img
                   ref={photoRef}
                   src={profileImage}
@@ -193,16 +193,16 @@ export default function Hero() {
                   decoding="async"
                   className="w-full h-full object-cover object-[center_26%] scale-105 grayscale contrast-110 hover:grayscale-0 transition-[filter] duration-700 will-change-transform"
                 />
-                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#090E1C] via-transparent to-transparent" />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg-surface via-transparent to-transparent" />
               </div>
 
-              <div className="p-4 border-t border-slate-800 grid grid-cols-2 gap-3 font-mono text-xs">
-                <div className="p-2.5 rounded bg-slate-900/70 border border-slate-800/80">
-                  <span className="block text-slate-400 text-[11px]">PRIMARY FOCUS</span>
-                  <span className="text-white font-semibold">Node / Express / DB</span>
+              <div className="p-4 border-t border-border grid grid-cols-2 gap-3 font-mono text-xs">
+                <div className="p-2.5 rounded bg-bg-elevated border border-border">
+                  <span className="block text-text-muted text-[11px]">PRIMARY FOCUS</span>
+                  <span className="text-text-primary font-semibold">Node / Express / DB</span>
                 </div>
-                <div className="p-2.5 rounded bg-slate-900/70 border border-slate-800/80">
-                  <span className="block text-slate-400 text-[11px]">PROBLEM SOLVING</span>
+                <div className="p-2.5 rounded bg-bg-elevated border border-border">
+                  <span className="block text-text-muted text-[11px]">PROBLEM SOLVING</span>
                   <span className="text-accent-soft font-semibold">DSA in C++</span>
                 </div>
               </div>
@@ -213,7 +213,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom Scroll Anchor */}
-      <div ref={scrollCueRef} className="container-xl pb-6 flex justify-between items-center font-mono text-xs text-slate-400">
+      <div ref={scrollCueRef} className="container-xl pb-6 flex justify-between items-center font-mono text-xs text-text-muted">
         <a
           href="#about"
           className="min-h-[40px] inline-flex items-center gap-2 hover:text-accent-soft transition-colors"

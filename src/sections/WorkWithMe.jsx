@@ -41,7 +41,7 @@ export default function WorkWithMe() {
       id="services"
       ref={sectionRef}
       aria-labelledby="services-heading"
-      className="border-b border-slate-800/80 py-20 sm:py-28 bg-[#04091A]"
+      className="border-b border-border py-20 sm:py-28 bg-bg-surface"
     >
       <div className="container-xl grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         
@@ -51,18 +51,18 @@ export default function WorkWithMe() {
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent-soft font-semibold">
               04 // CAPABILITIES &amp; PROCESS
             </p>
-            <h2 id="services-heading" className="font-wide text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+            <h2 id="services-heading" className="font-wide text-3xl sm:text-4xl font-bold tracking-tight text-text-primary leading-tight">
               How I Architect <br />
-              <span className="text-slate-400">&amp; Ship Code.</span>
+              <span className="text-text-muted">&amp; Ship Code.</span>
             </h2>
-            <p className="font-body text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p className="font-body text-sm sm:text-base text-text-secondary leading-relaxed">
               From schema design and Express middleware to GSAP-animated interfaces tested end-to-end.
             </p>
           </div>
 
-          <ul className="divide-y divide-slate-800/80 border-t border-b border-slate-800/80">
+          <ul className="divide-y divide-border border-t border-b border-border">
             {WHAT_I_DELIVER.map((item) => (
-              <li key={item} className="py-3.5 flex items-center gap-3 text-sm text-slate-200 font-body">
+              <li key={item} className="py-3.5 flex items-center gap-3 text-sm text-text-primary font-body">
                 <HiCheck aria-hidden="true" className="text-accent-soft text-base shrink-0" />
                 <span>{item}</span>
               </li>
@@ -73,20 +73,20 @@ export default function WorkWithMe() {
         {/* Right Scrolling Interactive 5-Stage Engineering Pipeline */}
         <div className="lg:col-span-7 space-y-6">
           <div className="flex items-center justify-between font-mono text-xs">
-            <span className="text-slate-400 uppercase tracking-widest">5-Stage Workflow</span>
+            <span className="text-text-muted uppercase tracking-widest">5-Stage Workflow</span>
             <span className="tabular-nums text-accent-soft font-semibold">
               STAGE 0{activeStep + 1} / 0{PROCESS_CHECKLIST.length}
             </span>
           </div>
 
-          <div aria-hidden="true" className="h-[2px] w-full bg-slate-800 overflow-hidden">
+          <div aria-hidden="true" className="h-[2px] w-full bg-border overflow-hidden">
             <div
               className="h-full origin-left bg-accent transition-transform duration-300 ease-out"
               style={{ transform: `scaleX(${progressRatio})` }}
             />
           </div>
 
-          <div role="group" aria-label="5-stage engineering workflow" className="process-list divide-y divide-slate-800/80 border-t border-b border-slate-800/80">
+          <div role="group" aria-label="5-stage engineering workflow" className="process-list divide-y divide-border border-t border-b border-border">
             {PROCESS_CHECKLIST.map((item, idx) => {
               const isCurrent = activeStep === idx
               return (
@@ -96,7 +96,7 @@ export default function WorkWithMe() {
                   aria-pressed={isCurrent}
                   onClick={() => setActiveStep(idx)}
                   className={`process-item w-full text-left py-6 px-4 -mx-4 rounded-md transition-colors duration-200 cursor-pointer flex flex-col gap-2 ${
-                    isCurrent ? 'bg-slate-900/80' : 'hover:bg-slate-900/40'
+                    isCurrent ? 'bg-bg-elevated' : 'hover:bg-bg/50'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-4">
@@ -104,25 +104,25 @@ export default function WorkWithMe() {
                       <span
                         className={`tabular-nums font-mono text-xs px-2 py-0.5 rounded font-bold ${
                           isCurrent
-                            ? 'bg-accent text-[#020617]'
-                            : 'bg-slate-800 text-slate-300'
+                            ? 'bg-accent text-bg'
+                            : 'bg-bg text-text-secondary border border-border'
                         }`}
                       >
                         {item.step}
                       </span>
-                      <span className="font-wide text-base sm:text-lg font-bold text-white">
+                      <span className="font-wide text-base sm:text-lg font-bold text-text-primary">
                         {item.title}
                       </span>
                     </div>
                     <span
                       className={`font-mono text-[11px] uppercase tracking-widest ${
-                        isCurrent ? 'text-accent-soft font-semibold' : 'text-slate-500'
+                        isCurrent ? 'text-accent-soft font-semibold' : 'text-text-muted'
                       }`}
                     >
                       {isCurrent ? 'ACTIVE' : 'VIEW'}
                     </span>
                   </div>
-                  <p className="font-body text-sm sm:text-base text-slate-300 leading-relaxed pl-11">
+                  <p className="font-body text-sm sm:text-base text-text-secondary leading-relaxed pl-11">
                     {item.desc}
                   </p>
                 </button>

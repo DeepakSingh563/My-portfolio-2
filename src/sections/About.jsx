@@ -53,7 +53,7 @@ export default function About() {
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="border-b border-slate-800/80 py-20 sm:py-28 bg-[#020617]"
+      className="border-b border-border py-20 sm:py-28 bg-bg"
     >
       <div className="container-xl grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         
@@ -63,17 +63,17 @@ export default function About() {
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent-soft font-semibold">
               01 // ABOUT ME
             </p>
-            <h2 id="about-heading" className="font-wide text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+            <h2 id="about-heading" className="font-wide text-3xl sm:text-4xl font-bold tracking-tight text-text-primary leading-tight">
               Backend Minded. <br />
-              <span className="text-slate-400">Motion Driven.</span>
+              <span className="text-text-muted">Motion Driven.</span>
             </h2>
-            <p className="font-body text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p className="font-body text-sm sm:text-base text-text-secondary leading-relaxed">
               {PROFILE.bio}
             </p>
           </div>
 
-          <div className="flex items-center gap-4 pt-2 border-t border-slate-800/80">
-            <div className="w-14 h-14 rounded-md overflow-hidden border border-slate-700 shrink-0">
+          <div className="flex items-center gap-4 pt-3 border-t border-border">
+            <div className="w-14 h-14 rounded-md overflow-hidden border border-border shrink-0">
               <img
                 src={profilePhoto}
                 alt={PROFILE.fullName}
@@ -83,10 +83,10 @@ export default function About() {
               />
             </div>
             <div className="min-w-0">
-              <p className="font-wide text-sm font-bold text-white truncate">{PROFILE.fullName}</p>
+              <p className="font-wide text-sm font-bold text-text-primary truncate">{PROFILE.fullName}</p>
               <p className="font-mono text-xs text-accent-soft truncate">{PROFILE.degree}</p>
-              <p className="font-mono text-[11px] text-slate-400 inline-flex items-center gap-1 mt-0.5">
-                <HiOutlineMapPin aria-hidden="true" className="text-slate-400" />
+              <p className="font-mono text-[11px] text-text-muted inline-flex items-center gap-1 mt-0.5">
+                <HiOutlineMapPin aria-hidden="true" className="text-text-muted" />
                 <span>{PROFILE.location}</span>
               </p>
             </div>
@@ -97,7 +97,7 @@ export default function About() {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-slate-700 text-slate-200 hover:border-accent-soft hover:text-white transition-colors"
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-border bg-bg-surface text-text-primary hover:border-accent-soft hover:text-accent-soft transition-colors"
             >
               <span>LinkedIn</span>
               <HiOutlineArrowUpRight aria-hidden="true" />
@@ -106,7 +106,7 @@ export default function About() {
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer"
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white transition-colors"
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-border text-text-secondary hover:border-text-muted hover:text-text-primary transition-colors"
             >
               <span>GitHub</span>
               <HiOutlineArrowUpRight aria-hidden="true" />
@@ -115,19 +115,19 @@ export default function About() {
         </div>
 
         {/* Right Scrolling Architectural Ledger */}
-        <div className="lg:col-span-8 about-rows divide-y divide-slate-800/80 border-t border-b border-slate-800/80">
+        <div className="lg:col-span-8 about-rows divide-y divide-border border-t border-b border-border">
           {ABOUT_HIGHLIGHTS.map((item) => (
             <div
               key={item.code}
-              className="about-row-item py-6 sm:py-7 grid sm:grid-cols-12 gap-3 sm:gap-6 items-baseline hover:bg-slate-900/35 px-3 -mx-3 rounded-md transition-colors duration-200"
+              className="about-row-item py-6 sm:py-7 grid sm:grid-cols-12 gap-3 sm:gap-6 items-baseline hover:bg-bg-surface/70 px-3 -mx-3 rounded-md transition-colors duration-200"
             >
               <span className="sm:col-span-2 tabular-nums font-mono text-xs text-accent-soft font-semibold">
                 [{item.code}]
               </span>
-              <h3 className="sm:col-span-4 font-wide text-base sm:text-lg font-semibold text-white">
+              <h3 className="sm:col-span-4 font-wide text-base sm:text-lg font-semibold text-text-primary">
                 {item.title}
               </h3>
-              <p className="sm:col-span-6 font-body text-sm sm:text-base text-slate-300 leading-relaxed">
+              <p className="sm:col-span-6 font-body text-sm sm:text-base text-text-secondary leading-relaxed">
                 {item.detail}
               </p>
             </div>

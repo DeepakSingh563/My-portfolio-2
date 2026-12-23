@@ -126,7 +126,7 @@ export default function Contact() {
       id="contact"
       ref={sectionRef}
       aria-labelledby="contact-heading"
-      className="py-20 sm:py-28 bg-[#020617]"
+      className="py-20 sm:py-28 bg-bg"
     >
       <div className="container-xl grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         
@@ -136,11 +136,11 @@ export default function Contact() {
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent-soft font-semibold">
               05 // CONNECT
             </p>
-            <h2 id="contact-heading" className="font-wide text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+            <h2 id="contact-heading" className="font-wide text-3xl sm:text-4xl font-bold tracking-tight text-text-primary leading-tight">
               Let&apos;s Talk APIs, <br />
-              <span className="text-slate-400">Backend &amp; UI.</span>
+              <span className="text-text-muted">Backend &amp; UI.</span>
             </h2>
-            <p className="font-body text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p className="font-body text-sm sm:text-base text-text-secondary leading-relaxed">
               Always open to discussing backend development, REST APIs, C++ DSA, software architecture, and practical project collaborations.
             </p>
           </div>
@@ -149,7 +149,7 @@ export default function Contact() {
             {copiedLabel ? `${copiedLabel} copied to clipboard` : ''}
           </p>
 
-          <div className="divide-y divide-slate-800/80 border-t border-b border-slate-800/80">
+          <div className="divide-y divide-border border-t border-b border-border">
             {CONTACT_CHANNELS.map((ch) => {
               const isCopied = copiedLabel === ch.label
               return (
@@ -158,7 +158,7 @@ export default function Contact() {
                   className="py-3.5 flex items-center justify-between gap-3 font-mono text-xs sm:text-sm group"
                 >
                   <div className="min-w-0 flex-1 space-y-0.5">
-                    <span className="block text-[11px] text-slate-400 uppercase tracking-widest">
+                    <span className="block text-[11px] text-text-muted uppercase tracking-widest">
                       {ch.label}
                     </span>
                     <a
@@ -166,7 +166,7 @@ export default function Contact() {
                       target={ch.href.startsWith('http') ? '_blank' : undefined}
                       rel={ch.href.startsWith('http') ? 'noreferrer' : undefined}
                       style={{ overflowWrap: 'anywhere' }}
-                      className="block truncate text-slate-100 group-hover:text-accent-soft transition-colors"
+                      className="block truncate text-text-primary group-hover:text-accent-soft transition-colors"
                     >
                       {ch.value}
                     </a>
@@ -177,7 +177,7 @@ export default function Contact() {
                       type="button"
                       onClick={() => handleCopy(ch.value, ch.label)}
                       aria-label={isCopied ? `${ch.label} copied` : `Copy ${ch.label}: ${ch.value}`}
-                      className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-md border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white hover:border-slate-600 transition-colors cursor-pointer"
+                      className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-md border border-border bg-bg-surface text-text-secondary hover:text-text-primary hover:border-text-muted transition-colors cursor-pointer"
                     >
                       {isCopied ? (
                         <HiOutlineCheck aria-hidden="true" className="text-accent-soft text-base" />
@@ -190,7 +190,7 @@ export default function Contact() {
                       target={ch.href.startsWith('http') ? '_blank' : undefined}
                       rel={ch.href.startsWith('http') ? 'noreferrer' : undefined}
                       aria-label={`Open ${ch.label}`}
-                      className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-md border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white hover:border-slate-600 transition-colors"
+                      className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-md border border-border bg-bg-surface text-text-secondary hover:text-text-primary hover:border-text-muted transition-colors"
                     >
                       <HiOutlineArrowUpRight aria-hidden="true" className="text-base" />
                     </a>
@@ -200,16 +200,16 @@ export default function Contact() {
             })}
           </div>
 
-          <p className="font-mono text-xs text-slate-400 italic">
+          <p className="font-mono text-xs text-text-muted italic">
             &ldquo;{PROFILE.quote}&rdquo;
           </p>
         </div>
 
         {/* Right Column: Sharp Architectural Contact Form */}
         <div className="lg:col-span-7 contact-reveal">
-          <div className="rounded-lg border border-slate-800 bg-bg-surface p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-4 font-mono text-xs">
-              <span className="text-white font-semibold uppercase tracking-widest">Send a Direct Message</span>
+          <div className="rounded-lg border border-border bg-bg-surface p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-border pb-4 font-mono text-xs">
+              <span className="text-text-primary font-semibold uppercase tracking-widest">Send a Direct Message</span>
               <span className="text-accent-soft">Response &lt; 24h</span>
             </div>
 
@@ -240,7 +240,7 @@ export default function Contact() {
 
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="name" className="block font-mono text-xs text-slate-300 uppercase tracking-wider mb-2">
+                  <label htmlFor="name" className="block font-mono text-xs text-text-secondary uppercase tracking-wider mb-2">
                     Your Name <span className="text-accent-soft" aria-hidden="true">*</span>
                   </label>
                   <input
@@ -255,10 +255,10 @@ export default function Contact() {
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'name-error' : undefined}
                     placeholder="Alex Morgan"
-                    className={`w-full min-h-[48px] rounded-md border bg-[#020617] px-4 py-3 font-body text-base text-white placeholder:text-slate-500 outline-none transition-colors ${
+                    className={`w-full min-h-[48px] rounded-md border bg-bg px-4 py-3 font-body text-base text-text-primary placeholder:text-text-muted outline-none transition-colors ${
                       errors.name
                         ? 'border-red-400 focus:border-red-400'
-                        : 'border-slate-700 focus:border-accent'
+                        : 'border-border focus:border-accent'
                     }`}
                   />
                   {errors.name && (
@@ -270,7 +270,7 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block font-mono text-xs text-slate-300 uppercase tracking-wider mb-2">
+                  <label htmlFor="email" className="block font-mono text-xs text-text-secondary uppercase tracking-wider mb-2">
                     Email Address <span className="text-accent-soft" aria-hidden="true">*</span>
                   </label>
                   <input
@@ -285,10 +285,10 @@ export default function Contact() {
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'email-error' : undefined}
                     placeholder="alex@company.com"
-                    className={`w-full min-h-[48px] rounded-md border bg-[#020617] px-4 py-3 font-body text-base text-white placeholder:text-slate-500 outline-none transition-colors ${
+                    className={`w-full min-h-[48px] rounded-md border bg-bg px-4 py-3 font-body text-base text-text-primary placeholder:text-text-muted outline-none transition-colors ${
                       errors.email
                         ? 'border-red-400 focus:border-red-400'
-                        : 'border-slate-700 focus:border-accent'
+                        : 'border-border focus:border-accent'
                     }`}
                   />
                   {errors.email && (
@@ -301,7 +301,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <label htmlFor="message" className="block font-mono text-xs text-slate-300 uppercase tracking-wider mb-2">
+                <label htmlFor="message" className="block font-mono text-xs text-text-secondary uppercase tracking-wider mb-2">
                   Message or Project Scope <span className="text-accent-soft" aria-hidden="true">*</span>
                 </label>
                 <textarea
@@ -315,10 +315,10 @@ export default function Contact() {
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'message-error' : 'message-hint'}
                   placeholder="Share what you're building or would like to discuss..."
-                  className={`w-full resize-none rounded-md border bg-[#020617] px-4 py-3.5 font-body text-base text-white placeholder:text-slate-500 outline-none transition-colors ${
+                  className={`w-full resize-none rounded-md border bg-bg px-4 py-3.5 font-body text-base text-text-primary placeholder:text-text-muted outline-none transition-colors ${
                     errors.message
                       ? 'border-red-400 focus:border-red-400'
-                      : 'border-slate-700 focus:border-accent'
+                      : 'border-border focus:border-accent'
                   }`}
                 />
                 {errors.message ? (
@@ -327,7 +327,7 @@ export default function Contact() {
                     <span>{errors.message}</span>
                   </p>
                 ) : (
-                  <p id="message-hint" className="mt-1.5 font-mono text-xs text-slate-400">
+                  <p id="message-hint" className="mt-1.5 font-mono text-xs text-text-muted">
                     Backend APIs, full-stack builds, or GSAP frontend collaborations welcome.
                   </p>
                 )}
@@ -336,7 +336,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="w-full min-h-[50px] py-3.5 rounded-md bg-accent text-[#020617] font-mono text-sm font-bold uppercase tracking-widest hover:bg-accent-soft active:scale-[0.99] disabled:opacity-60 disabled:cursor-wait transition-[transform,background-color,opacity] duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[50px] py-3.5 rounded-md bg-accent text-bg font-mono text-sm font-bold uppercase tracking-widest hover:bg-accent-soft active:scale-[0.99] disabled:opacity-60 disabled:cursor-wait transition-[transform,background-color,opacity] duration-200 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {status === 'submitting'
                   ? 'Sending Message...'
@@ -357,7 +357,7 @@ export default function Contact() {
                     transition={{ duration: 0.25, ease: EASE_SMOOTH }}
                     className="overflow-hidden"
                   >
-                    <div className="p-4 rounded-md bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 font-mono text-sm text-center font-semibold">
+                    <div className="p-4 rounded-md bg-amber-950/50 border border-accent/40 text-accent-soft font-mono text-sm text-center font-semibold">
                       Thank you! Your message has been received. I&apos;ll reply soon.
                     </div>
                   </motion.div>

@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --bg: #020617;
-  --bg-surface: #090E1C;
-  --bg-elevated: #0F172A;
-  --text-primary: #F8FAFC;
-  --text-secondary: #CBD5E1;
-  --border: rgba(148, 163, 184, 0.16);
-  --accent: #22C55E;
-  --accent-soft: #4ADE80;
-  --accent-sky: #38BDF8;
+  --bg: #11100F;
+  --bg-surface: #171513;
+  --bg-elevated: #1F1C19;
+  --text-primary: #FAFAF9;
+  --text-secondary: #D6D3D1;
+  --border: rgba(214, 211, 209, 0.14);
+  --accent: #F59E0B;
+  --accent-soft: #FBBF24;
+  --accent-secondary: #A78BFA;
   --header-offset: 84px;
 }
 
@@ -67,14 +67,14 @@ body {
   z-index: 100;
   padding: 10px 18px;
   background: var(--accent);
-  color: #020617;
+  color: #11100F;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   border-radius: 6px;
-  box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+  box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
   transition: top 0.2s ease;
 }
 
@@ -94,15 +94,15 @@ h1, h2, h3 {
 /* Swiss Architectural Grid Overlay */
 .swiss-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(214, 211, 209, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 211, 209, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 /* Selection */
 ::selection {
-  background: #22C55E;
-  color: #020617;
+  background: #F59E0B;
+  color: #11100F;
 }
 
 /* Scrollbar */
@@ -110,14 +110,14 @@ h1, h2, h3 {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: #11100F;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: #2E2924;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #22C55E;
+  background: #F59E0B;
 }
 
 /* Container */
