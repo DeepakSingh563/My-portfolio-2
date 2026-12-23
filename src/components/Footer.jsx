@@ -16,9 +16,9 @@ export default function Footer() {
 
     const ctx = gsap.context(() => {
       gsap.from('.footer-reveal', {
-        y: 18,
+        y: 16,
         opacity: 0,
-        duration: 0.65,
+        duration: 0.6,
         ease: 'power3.out',
         force3D: true,
         clearProps: 'transform',
@@ -33,43 +33,47 @@ export default function Footer() {
     return () => ctx.revert()
   }, [])
 
-  const scrollToTop = () => {
-    scrollTo(0)
-  }
-
   return (
-    <footer ref={footerRef} className="bg-bg border-t border-border py-10 px-6 sm:px-12 text-neutral-300 font-mono text-sm">
+    <footer ref={footerRef} className="bg-[#020617] border-t border-slate-800/80 py-10 text-slate-300 font-mono text-xs sm:text-sm">
       <div className="footer-reveal container-xl flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="text-center sm:text-left">
-          <span className="text-white font-bold tracking-wide">{PROFILE.fullName}</span>{' '}
-          <span aria-hidden="true" className="text-neutral-500">//</span>{' '}
-          <span className="text-neutral-300">{PROFILE.title}</span>
+          <span className="text-white font-bold">{PROFILE.fullName}</span>{' '}
+          <span aria-hidden="true" className="text-slate-600">//</span>{' '}
+          <span className="text-slate-400">{PROFILE.degree} • {PROFILE.role}</span>
         </div>
 
-        <nav aria-label="Footer Navigation" className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 font-semibold">
+        <nav aria-label="Footer Navigation" className="flex flex-wrap items-center justify-center gap-6 font-semibold">
+          <a
+            href={PROFILE.website}
+            target="_blank"
+            rel="noreferrer"
+            className="min-h-[40px] inline-flex items-center hover:text-white transition-colors"
+          >
+            Portfolio
+          </a>
           <a
             href={PROFILE.github}
             target="_blank"
             rel="noreferrer"
-            className="min-h-[40px] inline-flex items-center hover:text-white transition-colors duration-200"
+            className="min-h-[40px] inline-flex items-center hover:text-white transition-colors"
           >
-            GITHUB
+            GitHub
           </a>
           <a
             href={PROFILE.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="min-h-[40px] inline-flex items-center hover:text-white transition-colors duration-200"
+            className="min-h-[40px] inline-flex items-center hover:text-white transition-colors"
           >
-            LINKEDIN
+            LinkedIn
           </a>
           <button
             type="button"
-            onClick={scrollToTop}
+            onClick={() => scrollTo(0)}
             aria-label="Scroll back to top"
-            className="min-h-[40px] inline-flex items-center text-white hover:text-accent-cyan uppercase cursor-pointer transition-colors duration-200 active:scale-[0.98]"
+            className="min-h-[40px] inline-flex items-center text-accent-soft hover:text-white uppercase cursor-pointer transition-colors"
           >
-            [ BACK TO TOP ↑ ]
+            [ Top ↑ ]
           </button>
         </nav>
       </div>

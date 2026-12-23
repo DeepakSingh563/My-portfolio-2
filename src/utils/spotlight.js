@@ -1,6 +1,6 @@
 /**
  * Updates CSS variables (--mouse-x, --mouse-y) on a `.spotlight-card` element
- * to drive cursor-following radial glow without React re-renders.
+ * to drive cursor-following Aurora radial glow without React re-renders.
  */
 export function handleSpotlightMove(e) {
   const target = e.currentTarget

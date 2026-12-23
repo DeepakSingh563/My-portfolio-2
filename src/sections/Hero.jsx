@@ -1,26 +1,35 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { HiOutlineArrowDown, HiOutlineArrowUpRight } from 'react-icons/hi2'
+import { HiOutlineArrowDown, HiOutlineArrowUpRight, HiOutlineCommandLine } from 'react-icons/hi2'
 import { PROFILE } from '../constants'
 import profileImage from '../assets/images/myimg.png'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const TYPING_LINES = [
+  'Backend Developer in Progress',
+  'B.Tech CSE Student',
+  'Node.js | Express | MongoDB',
+  'C++ DSA & GSAP Animations',
+]
+
 export default function Hero() {
+  const [lineIndex, setLineIndex] = useState(0)
   const containerRef = useRef(null)
-  const topBarRef = useRef(null)
-  const eyebrowRef = useRef(null)
-  const contentRef = useRef(null)
-  const imgParallaxRef = useRef(null)
-  const webParallaxRef = useRef(null)
-  const devParallaxRef = useRef(null)
-  const webRef = useRef(null)
-  const devRef = useRef(null)
-  const imgRef = useRef(null)
-  const subRef = useRef(null)
-  const btnRef = useRef(null)
+  const photoRef = useRef(null)
   const scrollCueRef = useRef(null)
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
+    const interval = setInterval(() => {
+      setLineIndex((i) => (i + 1) % TYPING_LINES.length)
+    }, 2600)
+
+    return () => clearInterval(interval)
+  }, [])
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -28,153 +37,59 @@ export default function Hero() {
 
     const ctx = gsap.context(() => {
       if (prefersReducedMotion) {
-        gsap.set(
-          [
-            topBarRef.current,
-            eyebrowRef.current,
-            imgRef.current,
-            webRef.current,
-            devRef.current,
-            subRef.current,
-            btnRef.current,
-            scrollCueRef.current,
-          ],
-          { opacity: 1, x: 0, y: 0, scale: 1 }
-        )
-        gsap.set(imgRef.current, { opacity: 0.8, scale: 1.02 })
+        gsap.set('.hero-anim, .hero-frame', { opacity: 1, y: 0, scale: 1 })
         return
       }
 
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out', force3D: true } })
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out', force3D: true } })
 
-      // GPU-composited portrait reveal
       tl.fromTo(
-        imgRef.current,
-        { scale: 1.12, opacity: 0 },
-        { scale: 1.02, opacity: 0.8, duration: 1.45, ease: 'power3.out' }
-      )
-
-      // Top HUD bar & eyebrow fade-slide
-      tl.fromTo(
-        topBarRef.current,
-        { y: -14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7 },
-        '-=1.25'
+        '.hero-anim',
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.75, stagger: 0.08, clearProps: 'transform' }
       )
 
       tl.fromTo(
-        eyebrowRef.current,
-        { y: 16, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.75 },
-        '-=1.15'
+        '.hero-frame',
+        { y: 20, scale: 0.96, opacity: 0 },
+        { y: 0, scale: 1, opacity: 1, duration: 0.9, clearProps: 'transform' },
+        '-=0.65'
       )
 
-      // Left swipe for "WEB"
-      tl.fromTo(
-        webRef.current,
-        { x: -115, opacity: 0 },
-        { x: 0, opacity: 1, duration: 1.1 },
-        '-=1.05'
-      )
-
-      // Right swipe for "DEVELOPER"
-      tl.fromTo(
-        devRef.current,
-        { x: 115, opacity: 0 },
-        { x: 0, opacity: 1, duration: 1.1 },
-        '-=0.98'
-      )
-
-      // Subtitle & Buttons slide up
-      tl.fromTo(
-        subRef.current,
-        { y: 22, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.75 },
-        '-=0.75'
-      )
-
-      tl.fromTo(
-        btnRef.current,
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.75 },
-        '-=0.58'
-      )
-
-      tl.fromTo(
-        scrollCueRef.current,
-        { y: 12, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7 },
-        '-=0.4'
-      )
-
-      // Gentle continuous float on the scroll indicator
       gsap.to('.hero-scroll-arrow', {
-        y: 6,
-        duration: 1.3,
+        y: 5,
+        duration: 1.2,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
         force3D: true,
       })
 
-      // Fade out scroll indicator as soon as user starts scrolling
       gsap.to(scrollCueRef.current, {
         opacity: 0,
-        y: -12,
         ease: 'none',
         scrollTrigger: {
           trigger: containerRef.current,
           start: 'top top',
-          end: '18% top',
+          end: '20% top',
           scrub: true,
         },
       })
 
-      // Subtle scroll-linked depth transition into the About section
-      gsap.to(imgParallaxRef.current, {
-        yPercent: 12,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      })
+      if (hasFinePointer && photoRef.current) {
+        const quickY = gsap.quickTo(photoRef.current, 'y', { duration: 0.7, ease: 'power2.out' })
+        const quickX = gsap.quickTo(photoRef.current, 'x', { duration: 0.7, ease: 'power2.out' })
 
-      gsap.to(contentRef.current, {
-        y: -36,
-        opacity: 0.35,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      })
-
-      // Zero-allocation mouse parallax on outer wrappers via gsap.quickTo
-      if (hasFinePointer) {
-        const quickWebX = gsap.quickTo(webParallaxRef.current, 'x', { duration: 0.7, ease: 'power3.out' })
-        const quickWebY = gsap.quickTo(webParallaxRef.current, 'y', { duration: 0.7, ease: 'power3.out' })
-        const quickDevX = gsap.quickTo(devParallaxRef.current, 'x', { duration: 0.7, ease: 'power3.out' })
-        const quickDevY = gsap.quickTo(devParallaxRef.current, 'y', { duration: 0.7, ease: 'power3.out' })
-        const quickImgX = gsap.quickTo(imgParallaxRef.current, 'x', { duration: 1.0, ease: 'power3.out' })
-
-        const handleMouseMove = (e) => {
-          const xPos = (e.clientX / window.innerWidth - 0.5) * 18
-          const yPos = (e.clientY / window.innerHeight - 0.5) * 12
-
-          quickWebX(xPos * 0.55)
-          quickWebY(yPos * 0.55)
-          quickDevX(-xPos * 0.55)
-          quickDevY(-yPos * 0.55)
-          quickImgX(-xPos * 0.35)
+        const onMove = (e) => {
+          const x = (e.clientX / window.innerWidth - 0.5) * 14
+          const y = (e.clientY / window.innerHeight - 0.5) * 14
+          quickX(x)
+          quickY(y)
         }
 
-        window.addEventListener('mousemove', handleMouseMove, { passive: true })
-        return () => window.removeEventListener('mousemove', handleMouseMove)
+        const el = containerRef.current
+        el.addEventListener('mousemove', onMove, { passive: true })
+        return () => el.removeEventListener('mousemove', onMove)
       }
     }, containerRef)
 
@@ -186,105 +101,127 @@ export default function Hero() {
       id="hero"
       ref={containerRef}
       aria-label="Introduction"
-      className="relative min-h-[92dvh] flex flex-col justify-between overflow-hidden bg-bg text-text-primary px-6 sm:px-12 py-8 sm:py-10 border-b border-border select-none"
+      className="relative min-h-[calc(100dvh-4rem)] flex flex-col justify-between bg-bg swiss-grid-bg border-b border-slate-800/80"
     >
-      {/* Background High-Contrast Portrait with Scrim for >= 4.5:1 Text Contrast */}
-      <div
-        ref={imgParallaxRef}
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden will-change-transform"
-      >
-        <img
-          ref={imgRef}
-          src={profileImage}
-          alt=""
-          fetchPriority="high"
-          decoding="async"
-          className="w-full h-full object-cover object-[center_38%] sm:object-[center_36%] origin-center grayscale contrast-110 brightness-[0.86] will-change-transform"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/45 to-bg/55" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center_44%,rgba(6,7,9,0.28)_25%,rgba(6,7,9,0.88)_85%)]" />
-      </div>
-
-      {/* Top Header Tag */}
-      <div
-        ref={topBarRef}
-        className="relative z-10 flex justify-between items-center text-xs sm:text-sm font-mono tracking-widest text-neutral-300 border-b border-white/10 pb-3 opacity-0"
-      >
-        <span className="flex items-center gap-2.5">
-          <span aria-hidden="true" className="w-2 h-2 rounded-full bg-accent-cyan animate-pulse" />
-          <span className="text-white font-bold tracking-wider">{PROFILE.name.toUpperCase()}</span>
-        </span>
-        <span className="font-mono text-neutral-300">PORTFOLIO // 2026</span>
-      </div>
-
-      {/* Center Typographic Focal Point with Left & Right Swipe */}
-      <div ref={contentRef} className="relative z-10 my-auto text-center py-6 w-full max-w-7xl mx-auto px-2 sm:px-8 will-change-transform">
-        <div
-          ref={eyebrowRef}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/55 border border-white/15 backdrop-blur-md text-xs sm:text-sm font-mono uppercase tracking-[0.22em] text-neutral-200 mb-5 font-medium opacity-0"
-        >
-          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <span>Available for frontend roles &amp; contracts</span>
+      {/* Top Architectural Status Strip */}
+      <div className="border-b border-slate-800/80 bg-[#020617]/80">
+        <div className="container-xl py-3 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-slate-300">
+          <div className="flex items-center gap-2.5">
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-accent" />
+            <span className="text-white font-semibold">{PROFILE.degree}</span>
+            <span aria-hidden="true" className="text-slate-600">•</span>
+            <span className="text-accent-soft">{TYPING_LINES[lineIndex]}</span>
+          </div>
+          <div className="flex items-center gap-4 text-slate-400">
+            <span>Node.js</span>
+            <span>Express</span>
+            <span>MongoDB</span>
+            <span>C++ DSA</span>
+          </div>
         </div>
+      </div>
 
-        {/* Big Kinetic Title: WEB (Left Swipe) + DEVELOPER (Right Swipe) */}
-        <div className="py-2 mb-4 sm:mb-5 w-full flex items-center justify-center">
-          <h1 className="font-wide text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-normal sm:tracking-wider text-white leading-tight drop-shadow-[0_10px_36px_rgba(0,0,0,0.95)] flex flex-wrap sm:flex-nowrap items-center justify-center gap-3 sm:gap-4 md:gap-6 w-full">
-            <span ref={webParallaxRef} className="inline-block will-change-transform shrink-0">
-              <span
-                ref={webRef}
-                className="inline-block will-change-transform text-white opacity-0"
+      {/* Main Split Architectural Hero */}
+      <div className="container-xl my-auto py-12 sm:py-16">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          
+          {/* Left 7 Cols: Statement & Actions */}
+          <div className="lg:col-span-7 space-y-7">
+            <div className="hero-anim inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-slate-800 bg-slate-900/70 font-mono text-xs text-slate-200">
+              <HiOutlineCommandLine aria-hidden="true" className="text-accent-soft text-sm" />
+              <span>Hello there! I&apos;m {PROFILE.fullName}</span>
+            </div>
+
+            <div className="hero-anim space-y-3">
+              <h1 className="font-wide text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight text-white leading-[1.04]">
+                BACKEND SYSTEMS. <br />
+                <span className="text-accent-soft">GSAP INTERFACES.</span>
+              </h1>
+              <p className="font-body text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                {PROFILE.tagline}
+              </p>
+            </div>
+
+            {/* Primary & Secondary Rectangular Swiss CTAs */}
+            <div className="hero-anim flex flex-wrap items-center gap-3.5">
+              <a
+                href="#works"
+                className="min-h-[48px] inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-[#020617] hover:bg-accent-soft active:scale-[0.98] transition-[transform,background-color] duration-200"
               >
-                WEB
-              </span>
-            </span>
-            <span ref={devParallaxRef} className="inline-block will-change-transform shrink-0">
-              <span
-                ref={devRef}
-                className="inline-block will-change-transform text-neutral-100 opacity-0"
+                <span>Explore Projects</span>
+                <HiOutlineArrowUpRight aria-hidden="true" className="text-base" />
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="min-h-[48px] inline-flex items-center gap-2 rounded-md border border-slate-700 bg-slate-900/70 px-6 py-3 font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-100 hover:border-accent-soft hover:text-white active:scale-[0.98] transition-[transform,border-color] duration-200"
               >
-                DEVELOPER
-              </span>
-            </span>
-          </h1>
-        </div>
+                <span>LinkedIn</span>
+                <HiOutlineArrowUpRight aria-hidden="true" className="text-base" />
+              </a>
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noreferrer"
+                className="min-h-[48px] inline-flex items-center gap-2 rounded-md border border-slate-800 px-5 py-3 font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-300 hover:text-white hover:border-slate-600 transition-colors duration-200"
+              >
+                <span>GitHub</span>
+              </a>
+            </div>
 
-        <div ref={subRef} className="opacity-0 will-change-transform">
-          <p className="font-display text-sm sm:text-base md:text-lg tracking-wide text-neutral-200 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed font-medium drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
-            {PROFILE.tagline}
-          </p>
-        </div>
+            {/* Philosophy Quote */}
+            <blockquote className="hero-anim border-l-2 border-accent pl-4 py-1 font-mono text-xs sm:text-sm text-slate-300 italic">
+              &ldquo;{PROFILE.quote}&rdquo;
+            </blockquote>
+          </div>
 
-        <div ref={btnRef} className="opacity-0 flex flex-wrap items-center justify-center gap-4 will-change-transform">
-          <a
-            href="#works"
-            className="min-h-[48px] inline-flex items-center gap-2 rounded-xl bg-white px-7 sm:px-8 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-widest text-black hover:bg-accent-cyan active:scale-[0.98] transition-[transform,background-color] duration-200 shadow-2xl"
-          >
-            <span>VIEW WORKS</span>
-            <HiOutlineArrowUpRight aria-hidden="true" className="text-base" />
-          </a>
-          <a
-            href="#contact"
-            className="min-h-[48px] inline-flex items-center rounded-xl border border-white/25 bg-black/65 backdrop-blur-md px-7 sm:px-8 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-widest text-white hover:border-accent-cyan hover:text-accent-cyan active:scale-[0.98] transition-[transform,border-color,color] duration-200"
-          >
-            CONTACT ME
-          </a>
+          {/* Right 5 Cols: Clean Architectural Portrait & Quick Stack Index */}
+          <div className="lg:col-span-5 hero-frame">
+            <div className="rounded-lg border border-slate-800 bg-bg-surface overflow-hidden shadow-2xl">
+              <div className="px-4 py-2.5 border-b border-slate-800 flex items-center justify-between font-mono text-xs text-slate-400">
+                <span>@DeepakSingh563</span>
+                <span className="text-accent-soft font-semibold">B.TECH CSE</span>
+              </div>
+
+              <div className="relative aspect-[4/4.2] overflow-hidden bg-slate-950">
+                <img
+                  ref={photoRef}
+                  src={profileImage}
+                  alt={PROFILE.fullName}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-full object-cover object-[center_26%] scale-105 grayscale contrast-110 hover:grayscale-0 transition-[filter] duration-700 will-change-transform"
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#090E1C] via-transparent to-transparent" />
+              </div>
+
+              <div className="p-4 border-t border-slate-800 grid grid-cols-2 gap-3 font-mono text-xs">
+                <div className="p-2.5 rounded bg-slate-900/70 border border-slate-800/80">
+                  <span className="block text-slate-400 text-[11px]">PRIMARY FOCUS</span>
+                  <span className="text-white font-semibold">Node / Express / DB</span>
+                </div>
+                <div className="p-2.5 rounded bg-slate-900/70 border border-slate-800/80">
+                  <span className="block text-slate-400 text-[11px]">PROBLEM SOLVING</span>
+                  <span className="text-accent-soft font-semibold">DSA in C++</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
-      {/* Bottom Scroll Cue */}
-      <div
-        ref={scrollCueRef}
-        className="relative z-10 flex justify-center pt-2 opacity-0"
-      >
+      {/* Bottom Scroll Anchor */}
+      <div ref={scrollCueRef} className="container-xl pb-6 flex justify-between items-center font-mono text-xs text-slate-400">
         <a
           href="#about"
-          className="min-h-[44px] px-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-neutral-300 hover:text-accent-cyan transition-colors duration-200"
+          className="min-h-[40px] inline-flex items-center gap-2 hover:text-accent-soft transition-colors"
         >
-          <span>SCROLL TO EXPLORE</span>
-          <HiOutlineArrowDown aria-hidden="true" className="hero-scroll-arrow text-sm text-accent-cyan" />
+          <span>SCROLL TO PROFILE</span>
+          <HiOutlineArrowDown aria-hidden="true" className="hero-scroll-arrow text-accent-soft" />
         </a>
+        <span className="hidden sm:inline">BUILDING &amp; LEARNING EVERY DAY</span>
       </div>
     </section>
   )

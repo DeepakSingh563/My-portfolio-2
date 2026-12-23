@@ -1,62 +1,94 @@
 export const NAV_LINKS = [
   { label: 'ABOUT', href: '#about' },
-  { label: 'WORKS', href: '#works' },
-  { label: 'SERVICES', href: '#services' },
+  { label: 'STACK', href: '#stack' },
+  { label: 'PROJECTS', href: '#works' },
+  { label: 'PROCESS', href: '#services' },
   { label: 'CONTACT', href: '#contact' },
 ]
 
 export const PROFILE = {
   name: 'Deepak',
   fullName: 'Deepak Singh',
-  title: 'Frontend Developer & UI Engineer',
-  tagline: 'CREATING INTERACTIVE WEB EXPERIENCES THAT CONVERT & PERFORM',
-  bio: 'Frontend developer specializing in high-performance React web applications, interactive motion UI, and responsive clean component architecture.',
-  experience: '2+ Years Experience',
-  location: 'New Delhi / Remote',
+  role: 'Backend Developer in Progress',
+  degree: 'B.Tech CSE Student',
+  title: 'B.Tech CSE • Backend & GSAP Frontend Developer',
+  tagline: 'Building scalable Node.js & Express backends, practicing C++ DSA, and crafting smooth GSAP frontend experiences.',
+  bio: 'B.Tech Computer Science student focused on backend engineering with Node.js, Express.js, MongoDB, and JWT authentication—paired with C++ DSA and smooth GSAP-animated React interfaces.',
+  quote: 'Build consistently. Understand deeply. Keep improving.',
+  location: 'India • Open to Opportunities',
   email: 'dev.deepak@gmail.com',
-  telegram: '@deepak_dev',
-  github: 'https://github.com/deepaksingh563',
+  github: 'https://github.com/DeepakSingh563',
   linkedin: 'https://www.linkedin.com/in/deepaksingh563',
-  website: 'deepak-portfolio.vercel.app',
+  website: 'https://deepak-portfolio-five-weld.vercel.app/',
 }
 
-export const HARD_SKILLS = [
-  'React.js',
-  'JavaScript (ES6+)',
-  'Tailwind CSS',
-  'HTML5 / CSS3',
-  'Framer Motion',
-  'GSAP Animations',
-  'Git / GitHub',
-  'Vite / Tooling',
-  'Prompt Engineering',
+export const ABOUT_HIGHLIGHTS = [
+  {
+    code: '01',
+    title: 'B.Tech CSE Student',
+    detail: 'Building strong computer science fundamentals across operating systems, DBMS, and software engineering.',
+  },
+  {
+    code: '02',
+    title: 'Backend Engineering Focus',
+    detail: 'Learning Node.js, Express.js, MongoDB, JWT Authentication, and practical System Design.',
+  },
+  {
+    code: '03',
+    title: 'DSA in C++',
+    detail: 'Practicing Data Structures & Algorithms in C++ to sharpen problem-solving speed and code efficiency.',
+  },
+  {
+    code: '04',
+    title: 'GSAP Frontend Craft',
+    detail: 'Adding smooth GSAP scroll choreography and responsive React + Tailwind interfaces to every project.',
+  },
+  {
+    code: '05',
+    title: 'APIs & Architecture',
+    detail: 'Designing clean REST APIs, modular middleware pipelines, and maintainable server architectures.',
+  },
+  {
+    code: '06',
+    title: 'Consistent Execution',
+    detail: 'Shipping practical projects every week to bridge backend logic with polished user experiences.',
+  },
 ]
 
-export const SOFT_SKILLS = [
+export const TECH_GROUPS = [
   {
-    tag: '01',
-    title: 'PIXEL PRECISION',
-    desc: 'Translating Figma & visual designs into pixel-perfect, fluidly responsive code with meticulous attention to detail.',
-    highlight: 'Figma to Code',
+    id: 'backend',
+    label: 'Backend & Core',
+    items: ['C++', 'JavaScript', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Postman'],
   },
   {
-    tag: '02',
-    title: 'FAST TURNAROUND',
-    desc: 'Rapid prototyping, sprint execution, and dependable delivery without compromising code quality.',
-    highlight: 'Agile Delivery',
+    id: 'frontend',
+    label: 'Frontend & Motion',
+    items: ['React', 'HTML5', 'CSS3', 'Tailwind CSS', 'GSAP'],
   },
   {
-    tag: '03',
-    title: 'CLEAN ARCHITECTURE',
-    desc: 'Modular, maintainable, and scalable React component systems engineered for longevity.',
-    highlight: 'Modular Code',
+    id: 'tools',
+    label: 'Tools & Platform',
+    items: ['Git', 'GitHub', 'VS Code', 'Linux', 'npm', 'Vercel'],
   },
-  {
-    tag: '04',
-    title: 'PERFORMANCE FIRST',
-    desc: 'Sub-second load times, optimized bundle sizes, and 95+ Google Lighthouse metrics.',
-    highlight: 'Lighthouse 95+',
-  },
+]
+
+export const LEARNING_NEXT = [
+  { name: 'Docker', focus: 'Containerization & reproducible backend environments' },
+  { name: 'Redis', focus: 'In-memory caching, rate limiting & session speed' },
+  { name: 'TypeScript', focus: 'End-to-end type safety for Node & React apps' },
+  { name: 'Vite', focus: 'Fast modern frontend bundling & dev tooling' },
+]
+
+export const CONCEPTS = [
+  'REST APIs',
+  'Authentication',
+  'Authorization',
+  'CRUD',
+  'Middleware',
+  'System Design',
+  'DSA',
+  'OOP',
 ]
 
 export const PROJECTS = [
@@ -66,7 +98,7 @@ export const PROJECTS = [
     description: 'Modern digital agency platform with interactive showcase & lead conversion flows.',
     tags: ['React', 'Tailwind', 'Framer Motion'],
     demo: 'https://apna-kaam-lemon.vercel.app/',
-    github: 'https://github.com/deepaksingh563',
+    github: 'https://github.com/DeepakSingh563',
     image: '/projects/apna-kaam.webp',
   },
   {
@@ -75,7 +107,7 @@ export const PROJECTS = [
     description: 'Fitness web application with membership tiers and custom BMI calculator.',
     tags: ['React', 'Tailwind', 'UI/UX'],
     demo: 'https://powerfitgym-ten.vercel.app/',
-    github: 'https://github.com/deepaksingh563',
+    github: 'https://github.com/DeepakSingh563',
     image: '/projects/powerlift.webp',
   },
   {
@@ -84,7 +116,7 @@ export const PROJECTS = [
     description: 'Multi-platform social media distribution and automated scheduling platform.',
     tags: ['React', 'SaaS UI', 'Tailwind'],
     demo: 'https://one-click-publish.vercel.app/',
-    github: 'https://github.com/deepaksingh563',
+    github: 'https://github.com/DeepakSingh563',
     image: '/projects/oneclickpublish.webp',
   },
   {
@@ -93,7 +125,7 @@ export const PROJECTS = [
     description: 'Daily productivity tool with offline streak monitoring and persistence.',
     tags: ['JavaScript', 'HTML5', 'CSS3'],
     demo: 'https://deepaksingh563.github.io/Habit-tracker/',
-    github: 'https://github.com/deepaksingh563/Habit-tracker/',
+    github: 'https://github.com/DeepakSingh563/Habit-tracker/',
     image: '/projects/habit-tracker.webp',
   },
   {
@@ -102,50 +134,31 @@ export const PROJECTS = [
     description: 'Finance management with real-time income/expense visual interactive charts.',
     tags: ['JavaScript', 'Charts', 'Storage'],
     demo: 'https://deepaksingh563.github.io/Advance-Expense-Tracker/',
-    github: 'https://github.com/deepaksingh563/Advance-Expense-Tracker/',
+    github: 'https://github.com/DeepakSingh563/Advance-Expense-Tracker/',
     image: '/projects/expense-tracker.webp',
   },
 ]
 
 export const WHAT_I_DELIVER = [
-  'Custom React Single Page Applications (SPAs)',
-  'High-Converting Landing Pages & Marketing Sites',
-  'Responsive UI/UX Component Development',
-  'Framer Motion & GSAP Interactive Micro-Animations',
-  'Lighthouse Performance & SEO Optimization',
-  'API Integration & Clean State Management',
+  'RESTful APIs with Node.js & Express.js',
+  'MongoDB Data Modeling & CRUD Operations',
+  'JWT Authentication & Role-Based Authorization',
+  'Clean Express Middleware & Error Handling',
+  'Responsive React & Tailwind CSS Interfaces',
+  'Smooth GSAP Scroll & Motion Choreography',
 ]
 
 export const PROCESS_CHECKLIST = [
-  { step: '01', title: 'DISCOVERY', desc: 'Scope definition, wireframing & tech stack planning' },
-  { step: '02', title: 'UI PROTOTYPING', desc: 'Design system setup & responsive layout drafting' },
-  { step: '03', title: 'CODE CRAFT', desc: 'Component architecture, interactions & API hooks' },
-  { step: '04', title: 'QA & OPTIMIZATION', desc: 'Cross-browser testing, accessibility & speed audit' },
-  { step: '05', title: 'DEPLOYMENT', desc: 'Live launch, documentation & post-deploy support' },
-]
-
-export const PRICE_PACKAGES = [
-  {
-    name: 'LANDING PAGE',
-    timeline: '3 - 5 DAYS',
-    deliverables: ['Custom 1-Page Layout', 'Mobile Responsive', 'Smooth Motion Effects', 'Contact Form Integration', 'SEO Meta Optimized'],
-  },
-  {
-    name: 'FULL WEB APP',
-    timeline: '1 - 2 WEEKS',
-    deliverables: ['Multi-Page React App', 'Custom Component System', 'Complex State & API Hooks', 'Interactive Dashboards', 'Performance Tuned (95+ score)'],
-  },
-  {
-    name: 'CUSTOM COMPONENT / UI AUDIT',
-    timeline: '24 - 48 HOURS',
-    deliverables: ['Design System Refactoring', 'Bespoke Animation Engineering', 'Bug Fixes & Speed Optimizations', 'Responsive Code Audit'],
-  },
+  { step: '01', title: 'PROBLEM & SCHEMA', desc: 'Breaking down requirements, entities, endpoints & MongoDB schemas' },
+  { step: '02', title: 'API & AUTH LAYER', desc: 'Structuring Express routes, middleware guards & JWT authentication' },
+  { step: '03', title: 'UI & GSAP MOTION', desc: 'Crafting responsive React views enhanced with smooth GSAP animations' },
+  { step: '04', title: 'POSTMAN & DSA CHECKS', desc: 'Testing edge cases, API responses, complexity & performance budgets' },
+  { step: '05', title: 'DEPLOY & ITERATE', desc: 'Shipping live on Vercel/GitHub and refining architecture continuously' },
 ]
 
 export const CONTACT_CHANNELS = [
-  { label: 'EMAIL', value: 'dev.deepak@gmail.com', href: 'mailto:dev.deepak@gmail.com' },
-  { label: 'TELEGRAM', value: '@deepak_dev', href: 'https://t.me/deepak_dev' },
-  { label: 'GITHUB', value: 'github.com/deepaksingh563', href: 'https://github.com/deepaksingh563' },
+  { label: 'PORTFOLIO', value: 'deepak-portfolio-five-weld.vercel.app', href: 'https://deepak-portfolio-five-weld.vercel.app/' },
+  { label: 'GITHUB', value: 'github.com/DeepakSingh563', href: 'https://github.com/DeepakSingh563' },
   { label: 'LINKEDIN', value: 'linkedin.com/in/deepaksingh563', href: 'https://www.linkedin.com/in/deepaksingh563' },
+  { label: 'EMAIL', value: 'dev.deepak@gmail.com', href: 'mailto:dev.deepak@gmail.com' },
 ]
-
